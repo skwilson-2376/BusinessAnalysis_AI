@@ -1,0 +1,24 @@
+# Business analysis workbench
+
+A single web page for business analysis work. It runs in your browser, with no account and nothing to install.
+
+## What it does
+
+- **Top projects:** rank projects by cost of delay divided by job size (WSJF).
+- **Analyze a request:** turn a rough request into an epic, user stories and starting scores.
+- **Process analysis:** map a process, find the waiting and handoffs, and compare an improved version.
+- **Meetings:** agendas, a timer, and notes that become action items.
+- **Action items:** open actions and blockers in one place.
+- **Check data:** find duplicate effective dates in a table, such as provider records.
+
+## Use it
+
+Open the web page, or download `index.html` and open it in a browser on a computer.
+
+The names, projects and provider records you see at first are made up.
+
+## Your data
+
+Your work is saved only in your own browser, and the page sends nothing anywhere. Clearing your browser's data erases it, so use **Save a backup** at the bottom of the page.
+
+The AI steps write a request for you to paste into an AI assistant you choose. Only share what you're allowed to share with that tool.
