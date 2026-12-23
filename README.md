@@ -13,7 +13,7 @@ A single web page for business analysis work. It runs in your browser, with no a
 
 ## Use it
 
-Open the web page, or download `index.html` and open it in a browser on a computer.
+Open [the web page](https://skwilson-2376.github.io/BusinessAnalysis_AI/), or download `index.html` and open it in a browser on a computer.
 
 The names, projects and provider records you see at first are made up.
 
