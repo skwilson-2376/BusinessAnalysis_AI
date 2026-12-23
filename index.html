@@ -87,6 +87,20 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 #agenda{padding-left:24px}#agenda>li{margin:0;padding:10px 0 6px 6px;border-bottom:1px solid var(--line)}.ag{display:flex;gap:14px;justify-content:space-between;align-items:center}.ag button{flex:none;min-width:84px}#agenda details{border:0}#agenda summary{font-size:14px;color:var(--soft);font-weight:400}#agenda details p{margin-top:0}
 #agenda li.now{box-shadow:inset 0 0 0 99px var(--fill);border-radius:4px}#agenda li.now .ag span{font-weight:600}
 #coachbox{background:var(--ink);color:var(--bg);border-radius:6px;padding:16px 20px;margin:12px 0}#coachbox p{margin:2px 0}#cname{font:500 22px/1.25 Spectral,Georgia,serif}#coachbox .row{margin-top:12px}#coachbox button{background:none;color:inherit;border-color:currentColor}#coachbox button.go{background:var(--bg);color:var(--ink)}#coachbox button:focus-visible{outline-color:var(--bg)}
+/* Soft blues, dark green and pastels. --blue is the accent for buttons and links (dark green here). */
+:root{--bg:light-dark(#f7faf9,#13201e);--ink:light-dark(#1f322d,#e1ebe7);--soft:light-dark(#4d625c,#a6bab3);--blue:light-dark(#24604f,#93cfb7);--on:light-dark(#fff,#13201e);--fill:light-dark(#e4eff5,#1e302f);--line:light-dark(#c3d3d3,#3a504c);--bad:light-dark(#a0382f,#f2a79d);
+--data:light-dark(#326f9e,#8bbbe0);--mute:light-dark(#8db3cd,#4d7088);--track:light-dark(#e9f1f5,#1d2c30);--deep:light-dark(#1f4f42,#24493f);--ondeep:light-dark(#f3faf7,#e9f4ef);--head:light-dark(#d9e9f2,#1a2f38);--field:light-dark(#fff,#182825);
+--p1:light-dark(#dcebf5,#1f3644);--p2:light-dark(#dcefe3,#1f3b30);--p3:light-dark(#e8e4f4,#302e47);--p4:light-dark(#fbe9dc,#423127)}
+header{background:var(--head);box-shadow:0 0 0 100vmax var(--head);clip-path:inset(0 -100vmax)}h1{color:var(--blue)}nav{border-color:transparent}
+input,select,textarea,button{background:var(--field)}.go{background:var(--blue)}.link{background:none}input[type=range]{background:none;accent-color:var(--data)}
+.bar{background:var(--track)}.bar i{background:var(--mute)}#rank li:nth-child(-n+3) .bar i,.dbars i{background:var(--data)}#rank li:nth-child(-n+3) .n{color:var(--data)}
+.seg{background:var(--track)}.seg i,.key i{background:var(--mute)}.seg i.w,.key i.w{background:var(--blue)}
+.pick input:checked+span{background:var(--deep);color:var(--ondeep);border-color:var(--deep)}.pick span{background:var(--field)}
+.map button{background:var(--soft)}.map button.on{background:var(--data)}.flow button{background:var(--mute);color:light-dark(#14251f,#f0f7f4)}.flow button.slow,.flow button:hover,.flow button:focus-visible{background:var(--data);color:var(--on)}
+#guide,#coachbox,#toast{background:var(--deep);color:var(--ondeep)}#guide button.go,#coachbox button.go{background:var(--ondeep);color:light-dark(#1f4f42,#1b3a32)}#guide button:focus-visible,#coachbox button:focus-visible{outline-color:var(--ondeep)}#coachbox button:not(.go),#guide button:not(.go),#toast button{background:none}
+#welcome{background:var(--track)}.goals button{border-color:transparent}.goals button:hover{border-color:var(--blue)}.goals button:nth-child(1){background:var(--p1)}.goals button:nth-child(2){background:var(--p2)}.goals button:nth-child(3){background:var(--p3)}.goals button:nth-child(4){background:var(--p4)}
+#try,#dres .note{background:var(--p2)}#brief,#v-meetings .note{background:var(--p3)}#brief{background:none}#ideas .note,#draftout .note{background:var(--p4)}
+#rank button,#steps button.s,.dbars button{background:none}#rank button.on{background:var(--p2);box-shadow:-10px 0 0 var(--p2),10px 0 0 var(--p2)}#rank button:hover:not(.on),#steps button.s:hover{background:var(--fill)}dialog{background:var(--bg)}
 </style></head><body>
 <header><div class="hd"><h1>Business analysis workbench</h1><button id="showwelcome">Show me how</button></div>
 <nav aria-label="Steps"><a href="#projects">Top projects</a><a href="#analyze">Analyze a request</a><a href="#process">Process analysis</a><a href="#meetings">Meetings</a><a href="#actions">Action items <span id="count"></span></a><a href="#data">Check data</a></nav></header>
