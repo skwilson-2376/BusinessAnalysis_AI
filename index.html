@@ -84,6 +84,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 @media(max-width:700px){#guide{right:16px;bottom:16px}body.guiding{padding-bottom:240px}.dbars button{grid-template-columns:minmax(0,130px) minmax(0,1fr) 32px}}
 @media(max-width:420px){.goals{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.map button{transition:none}}
+#agenda{padding-left:24px}#agenda>li{margin:0;padding:10px 0 6px 6px;border-bottom:1px solid var(--line)}.ag{display:flex;gap:14px;justify-content:space-between;align-items:center}.ag button{flex:none;min-width:84px}#agenda details{border:0}#agenda summary{font-size:14px;color:var(--soft);font-weight:400}#agenda details p{margin-top:0}
+#agenda li.now{box-shadow:inset 0 0 0 99px var(--fill);border-radius:4px}#agenda li.now .ag span{font-weight:600}
+#coachbox{background:var(--ink);color:var(--bg);border-radius:6px;padding:16px 20px;margin:12px 0}#coachbox p{margin:2px 0}#cname{font:500 22px/1.25 Spectral,Georgia,serif}#coachbox .row{margin-top:12px}#coachbox button{background:none;color:inherit;border-color:currentColor}#coachbox button.go{background:var(--bg);color:var(--ink)}#coachbox button:focus-visible{outline-color:var(--bg)}
 </style></head><body>
 <header><div class="hd"><h1>Business analysis workbench</h1><button id="showwelcome">Show me how</button></div>
 <nav aria-label="Steps"><a href="#projects">Top projects</a><a href="#analyze">Analyze a request</a><a href="#process">Process analysis</a><a href="#meetings">Meetings</a><a href="#actions">Action items <span id="count"></span></a><a href="#data">Check data</a></nav></header>
@@ -130,7 +133,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <fieldset><legend><h2>Run a meeting</h2></legend><div class="pick" id="types"></div></fieldset>
 <div class="two" style="margin-top:26px"><div class="stackv">
 <div><p id="purpose"></p><div class="row"><div id="clock" role="timer">15:00</div><button class="go" id="start">Start timer</button><button id="reset">Reset</button><label class="row">Minutes <input id="mins" type="number" min="1" max="480" inputmode="numeric"></label></div></div>
-<div><h3>Agenda</h3><ol id="agenda" class="plain"></ol></div>
+<div><h3>Agenda</h3><div id="voicebox"><p class="soft small">Hear how to run each part of the meeting. The coach starts the timer and takes you through one segment at a time.</p>
+<div class="row"><button class="go" id="coach">Coach me through it</button><button id="playall">Play every segment</button></div>
+<div id="coachbox" role="region" aria-label="Meeting coach" hidden><small id="cnum"></small><p id="cname"></p><p id="cleft" class="small"></p><div class="row"><button class="go" id="cnext">Next segment</button><button id="cagain">Say it again</button><button id="cend">End coach</button></div></div>
+<p id="voicemsg" class="small err" role="status"></p>
+<div class="row"><label id="voicepick" hidden>Voice<select id="voice"></select></label><label>Speed<select id="rate"><option value="0.85">Slower</option><option value="1">Normal</option><option value="1.2">Faster</option></select></label></div></div><ol id="agenda" class="plain"></ol></div>
 <div class="note"><h3>Bring to this meeting</h3><div id="brief"></div></div></div>
 <div class="stackv"><label>Meeting notes<textarea id="notes" rows="12" placeholder="Type or paste rough notes. Include who will do what, and anything that is stuck."></textarea></label>
 <div class="row"><button class="go ai" id="extract">Find action items</button><button id="savenotes">Save notes only</button><button id="stopextract" hidden>Stop</button></div><p id="notemsg" class="small soft" role="status"></p><div id="review"></div></div></div>
@@ -243,7 +250,7 @@ function drawList(){const a=active(),done=D.projects.filter(p=>p.state==='Done')
 const li=x=>`<li>${x}</li>`,sec=(t,l,none)=>`<p><b>${t}</b></p>${l.length?`<ul class="plain">${l.map(li).join('')}</ul>`:`<p class="soft">${none}</p>`}`;
 const open=k=>D.actions.filter(a=>!a.done&&(k==='blocker')===(a.kind==='blocker')).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
 const line=a=>esc(a.text)+(a.owner?` <span class="soft">(${esc(a.owner)}${a.due?', due '+esc(day(a.due)):''})</span>`:a.due?` <span class="soft">(due ${esc(day(a.due))})</span>`:'');
-function drawMeeting(){const t=T[type];$('purpose').textContent=t.p;$('agenda').innerHTML=t.a.map(li).join('');
+function drawMeeting(){const t=T[type];$('purpose').textContent=t.p;drawAgenda();
  const B={block:()=>sec('Open blockers',open('blocker').map(line),'Nothing is blocked.'),due:()=>sec('Open action items',open('action').slice(0,8).map(line),'No open actions.'),
  top:()=>sec('Top three projects',active().slice(0,3).map(p=>`${esc(p.name)} <span class="soft">(score ${score(p).toFixed(1)}, ${esc(p.state)})</span>`),'No projects yet.'),
  nostory:()=>sec('Projects without user stories',active().filter(p=>!String(p.stories||'').trim()).map(p=>esc(p.name)),'Every project has stories.'),
@@ -493,7 +500,7 @@ $('dbars').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;only=on
 // Guided start
 const GUIDES={projects:[['trysliders','Drag “Job size” to the left. The project moves up the list as its score rises, because small jobs with a high cost of delay go first.'],['map','Each dot is a project, numbered by rank. The best ones to start sit at the top left. Select a dot to try its scores.'],['add','Add your own project here and score it against the others. When you’re ready, remove the sample items under the list.']],
 process:[['flow','This is the whole process from start to finish. Each block is a step, and wider blocks take longer. Select one to see or change it.'],['cutbox','Drag this to see how much faster everything gets if work spends less time waiting.'],['newpr','Open this to map your own process. You can add steps by hand or paste in an AI assistant’s draft.']],
-meetings:[['types','Pick the meeting you’re about to run. The agenda and timer change to match.'],['clock','Start the timer when you begin. You can change the minutes.'],['notes','Type notes as you go. Save them, or turn them into action items with an AI assistant.']],
+meetings:[['types','Pick the meeting you’re about to run. The agenda and timer change to match.'],['voicebox','“Coach me through it” starts the timer and a voice explains each segment when you reach it. You can also listen to one segment at a time.'],['notes','Type notes as you go. Save them, or turn them into action items with an AI assistant.']],
 data:[['csv','This is random made-up data. Paste your own table over it, or choose a CSV file. It never leaves your computer.'],['keys','Choose which columns must match for two rows to count as the same record.'],['dbars','Select a bar to see just those rows. “Copy results” gives you the full list for a spreadsheet.']]};
 let guide=null;const mem=(v)=>{try{if(v===undefined)return localStorage.getItem('baw-welcome');localStorage.setItem('baw-welcome',v)}catch{return null}};
 const unspot=()=>document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));
@@ -506,5 +513,63 @@ $('welcome').onclick=e=>{const g=e.target.closest('[data-goal]')?.dataset.goal;i
 $('showwelcome').onclick=()=>{endGuide();welcome(true);scrollTo({top:0,behavior:calm?'auto':'smooth'});$('welcome').querySelector('button').focus({preventScroll:true})};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))endGuide()});addEventListener('hashchange',()=>{if(guide&&location.hash!=='#'+guide.g)endGuide()});
 $('welcome').hidden=mem()==='off';
+// Spoken guidance: one [share of the meeting, script] per agenda item, in the same order as T[type].a
+const SAY={
+sync:[[2,"Start on time, even if someone is missing. Put the iteration goals where everyone can see them, and ask: are we still on track to meet these? A quick yes, no or not sure from the group is enough. If the answer is no, that becomes the main thing to talk about today."],
+[5,"Look at the board, not at the people. Begin with the work closest to done and ask: what would it take to finish this today? Then move back through the board. This keeps the team finishing work instead of starting more. If someone gives a long status report, thank them and bring it back to the next item."],
+[4,"Ask: is anything stuck, or about to be? For each blocker, agree on one person who will clear it and when you will hear back. Don't solve it now. If nobody speaks up, point to the item that has moved the least and ask about that one."],
+[3,"Ask everyone to say what the team will focus on until tomorrow. Listen for two people doing the same thing, or for important work that nobody picked up. Finish by repeating the plan in one sentence, so people leave with the same picture."],
+[1,"Read out the topics you set aside, and name who needs to stay for each one. Everyone else is free to go. Thank people for their time and end the meeting, even if you are early."]],
+plan:[[1,"Before choosing any work, find out how much time the team really has. Ask about holidays, training, support duty and other commitments. Compare that with what the team finished last time. Plan for the time you have, not the time you wish you had."],
+[3,"Ask the product owner to present the stories in priority order, starting with why each one matters. Keep it short. The team should ask questions until they could explain the story to someone else. If a story is still unclear after a few minutes, set it aside for refinement."],
+[7,"Take one story at a time. Ask: how will we know this is done? Read the acceptance criteria aloud and fix anything vague. Then have everyone estimate at the same moment, so nobody is swayed. If the estimates are far apart, ask the highest and the lowest to explain, then estimate again."],
+[2,"Add up what you have so far and compare it with your capacity. When it is full, stop, even if good ideas are left. Leave some room for surprises. If someone pushes for more, ask: what should we take out to make space for it?"],
+[2,"Turn the plan into one to three goals written in plain words that a stakeholder would understand. Read them aloud. Ask each person whether they believe the team can do it. If someone hesitates, find out why and adjust the plan now, while it is still easy."]],
+refine:[[2,"Go through new requests quickly. For each one ask: does this still matter, and to whom? Remove what nobody would miss. You are not planning the work yet, only deciding whether it deserves more time."],
+[4,"Pick the stories likely to come up next. For each one ask: who needs this, what do they need to do, and how will we test it? Write the acceptance criteria together while you talk. If a question can't be answered in the room, give someone the job of finding out."],
+[3,"Look for anything that wouldn't fit in one iteration. Split it so that each part still gives someone something useful. Splitting by type of customer, or by the steps they take, usually works. Avoid splitting it into design, build and test, because no part is useful alone."],
+[3,"Estimate the stories that are now clear. Then ask: do we need anything from another team, a supplier or an approver? Write each dependency on the story, with a name to contact. Early warning is often worth more than a perfect estimate."]],
+review:[[1,"Welcome your stakeholders and remind everyone what the team set out to do. Say plainly which goals were met and which were not. Keep it to a minute or two, because people came to see the work."],
+[5,"Show finished work only, and show it working instead of using slides. Let the person who did the work present it. Start each demo with who it helps and what problem it solves. If something isn't finished, say so and move on."],
+[4,"After each demo, stop and ask: what would make this more useful to you? Then wait. Silence is fine. Write the feedback down where everyone can see it. Don't defend the work or promise dates. Your job here is to listen."],
+[2,"Go back to the outcome you were hoping for. Ask: is there any sign yet that this is working? Look at early measures if you have them. If you don't, agree on what to check and who will check it. Finishing work is not the same as getting a result."],
+[2,"Decide what today's feedback changes. Ask the product owner what moves up, what moves down and what is no longer needed. Repeat the changes aloud, thank your guests, and tell them when the next review will be."]],
+retro:[[1,"Start with the improvements you chose last time. For each one ask: did we do it, and did it help? Be honest about anything that was dropped. If it still matters, carry it forward. If it doesn't, let it go."],
+[2,"Give everyone two quiet minutes to write down what went well, then hear one point from each person. Quiet time helps the people who don't like to speak first. Look for things you should keep doing on purpose, not only things to celebrate."],
+[3,"Now ask what slowed the team down. Talk about the work and the process, never about who is to blame. Group similar points together, then let everyone vote for the one that hurt the most. You will work on that one."],
+[4,"Take the biggest problem and ask why it happened. When you get an answer, ask why again. Keep going until you reach something the team can change. If the cause is outside the team, decide who you need to talk to about it."],
+[2,"Choose one or two improvements, not ten. Make each one small enough to finish in the next iteration. Give it one owner and a way to tell whether it worked. Read them aloud, add them to your action items, and thank everyone for being open."]],
+port:[[3,"Go through the projects being worked on now, highest priority first. For each one ask: what has changed since last time, and are we seeing the results we expected? Ask for evidence instead of colors on a chart. Skip projects where nothing needs attention."],
+[3,"List what is stuck and can't be solved by the teams themselves. For each blocker, ask which leader can clear it, and by what date. Leave the room with a name beside every item. If nobody will own it, say so clearly, because that is a decision too."],
+[2,"Ask what new facts you have. A deadline moved, a cost changed, or a customer left. Re-score only the projects those facts affect. Score them against each other, and watch for anyone raising a score just to win the argument."],
+[3,"Look at the top of the ranked list and at the people available. Ask: do we have room to start something, or should we finish something first? If there is room, start the highest-ranked project that is ready. Starting too many at once slows all of them down."],
+[2,"Ask the hard question: is there anything here we should stop? Look at projects that have had a fair chance and still show no sign of working. Stopping one frees people for something better. Agree on who will tell the team, and explain the reason with respect."]]};
+const synth=window.speechSynthesis,Say=window.SpeechSynthesisUtterance;let talk=null,part=-1,segFrom=0,voiceMem={};try{voiceMem=JSON.parse(localStorage.getItem('baw-voice'))||{}}catch{}
+const shares=()=>{const m=Math.min(480,Math.max(1,Math.round(+$('mins').value||T[type].m))),w=SAY[type].map(x=>x[0]),s=sum(w);if(m<w.length)return null;const x=w.map(v=>Math.max(1,Math.floor(v/s*m)));let d=m-sum(x);
+ while(d!==0){const need=w.map((v,i)=>v/s*m-x[i]);let i=d>0?need.indexOf(Math.max(...need)):need.map((n,j)=>x[j]>1?n:Infinity).reduce((a,n,j,l)=>n<l[a]?j:a,0);x[i]+=Math.sign(d);d-=Math.sign(d)}return x};
+let agendaKey='';
+function drawAgenda(){const m=shares(),key=type+(m||'');if(key!==agendaKey){agendaKey=key;const open=[...$('agenda').querySelectorAll('details')].map(d=>d.open&&d.dataset.t===type);
+ $('agenda').innerHTML=T[type].a.map((a,i)=>`<li data-i="${i}"><div class="ag"><span>${esc(a)}${m?` <small class="soft">about ${m[i]} min</small>`:''}</span><button type="button" data-say="${i}" aria-label="${esc('Listen: '+a)}">Listen</button></div><details data-t="${type}" ${open[i]?'open':''}><summary>Read it</summary><p>${esc(SAY[type][i][1])}</p></details></li>`).join('')}markAgenda()}
+function markAgenda(){for(const l of $('agenda').children){const i=+l.dataset.i,b=l.querySelector('[data-say]');l.classList.toggle('now',i===part||(part<0&&talk?.i===i));b.textContent=talk?.i===i?'Stop':'Listen'}
+ const on=part>=0;$('coach').hidden=on;$('playall').hidden=on;$('coachbox').hidden=!on;$('playall').textContent=talk?.all?'Stop':'Play every segment';if(on){$('cname').textContent=T[type].a[part];$('cnum').textContent=`Segment ${part+1} of ${T[type].a.length}`;$('cnext').textContent=part===T[type].a.length-1?'Finish':'Next segment';$('cagain').textContent=talk?'Stop voice':'Say it again';segTick()}}
+const segTick=()=>{if(part<0)return;const m=shares();if(!m){$('cleft').textContent='';return}const s=m[part]*60-(segFrom-left());$('cleft').textContent=s>0?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} left for this segment`:'Time to move on'};setInterval(segTick,500);
+const voices=()=>synth?synth.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang)):[],pickVoice=()=>{const v=voices();return v.find(x=>x.voiceURI===voiceMem.v)||v.find(x=>x.lang.replace('_','-')===navigator.language&&x.localService)||v.find(x=>x.default)||v[0]||null};
+function drawVoices(){const v=voices(),c=pickVoice();$('voicepick').hidden=v.length<2;$('voice').innerHTML=v.map(x=>`<option value="${esc(x.voiceURI)}">${esc(x.name)}</option>`).join('');if(c)$('voice').value=c.voiceURI;$('rate').value=String([.85,1,1.2].includes(voiceMem.r)?voiceMem.r:1)}
+function hush(){const was=talk;talk=null;if(was&&synth)synth.cancel();$('voicemsg').textContent='';markAgenda()}
+const NOVOICE='This browser can’t speak here. Open “Read it” under a segment to read the guidance instead.';
+// Speaks one sentence at a time, because some browsers cut off long passages
+function speak(i,all){hush();if(!synth||!Say){$('voicemsg').textContent=NOVOICE;return}const me=talk={i,all},v=pickVoice(),parts=(T[type].a[i].replace(/[“”]/g,'')+'. '+SAY[type][i][1]).match(/[^.?!]+[.?!]+/g).map(x=>x.trim()).filter(x=>/\w/.test(x)),kind=type;let k=0,started=false;markAgenda();
+ const next=()=>{if(talk!==me)return;if(k>=parts.length){if(all&&i+1<SAY[kind].length)return speak(i+1,true);talk=null;markAgenda();return}const u=new Say(parts[k++]);me.u=u;if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=+$('rate').value||1;u.onstart=()=>started=true;u.onend=next;u.onerror=()=>{if(talk!==me)return;hush();$('voicemsg').textContent=NOVOICE};synth.speak(u)};
+ next();setTimeout(()=>{if(talk===me&&!started&&!synth.speaking){hush();$('voicemsg').textContent=NOVOICE}},4000)}
+function toSeg(i){part=i;segFrom=left();speak(i);$('agenda').children[i].scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest'})}
+function endCoach(){part=-1;hush()}
+$('agenda').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;const i=+b.dataset.say;talk?.i===i?hush():speak(i)});
+$('playall').onclick=()=>talk?.all?hush():speak(0,true);
+$('coach').onclick=()=>{if(!timer.end){if(!timer.left)reset();timer={left:timer.left,end:Date.now()+timer.left*1000};tick()}toSeg(0);$('cnext').focus()};
+$('cnext').onclick=()=>{if(part<SAY[type].length-1)toSeg(part+1);else{endCoach();$('notes').focus();toast('Meeting finished. Save your notes.')}};
+$('cagain').onclick=()=>talk?hush():speak(part);$('cend').onclick=()=>{endCoach();$('coach').focus()};
+const keepVoice=()=>{voiceMem={v:$('voice').value||voiceMem.v,r:+$('rate').value};try{localStorage.setItem('baw-voice',JSON.stringify(voiceMem))}catch{}if(talk)speak(talk.i,talk.all)};$('voice').onchange=$('rate').onchange=keepVoice;
+$('types').addEventListener('change',endCoach);$('reset').addEventListener('click',()=>{if(part>=0){segFrom=left();segTick()}});$('mins').addEventListener('change',()=>{endCoach();drawAgenda()});addEventListener('hashchange',()=>{if(talk&&location.hash!=='#meetings')hush()});addEventListener('pagehide',()=>synth?.cancel());
+synth?.addEventListener?.('voiceschanged',drawVoices);drawVoices();
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script></body></html>

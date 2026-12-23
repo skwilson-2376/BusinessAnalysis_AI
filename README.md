@@ -7,7 +7,7 @@ A single web page for business analysis work. It runs in your browser, with no a
 - **Top projects:** rank projects by cost of delay divided by job size (WSJF). Drag the sliders to see the ranking change as you go.
 - **Analyze a request:** turn a rough request into an epic, user stories and starting scores.
 - **Process analysis:** map a process, find the waiting and handoffs, and compare an improved version.
-- **Meetings:** agendas, a timer, and notes that become action items.
+- **Meetings:** agendas, a timer, a voice coach for each part of the meeting, and notes that become action items.
 - **Action items:** open actions and blockers in one place.
 - **Check data:** find duplicate effective dates in a table, such as provider records.
 
