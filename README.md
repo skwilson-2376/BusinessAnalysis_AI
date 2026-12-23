@@ -9,7 +9,6 @@ A single web page for business analysis work. It runs in your browser, with no a
 - **Process analysis:** map a process, find the waiting and handoffs, and compare an improved version.
 - **Meetings:** agendas, a timer, a voice coach for each part of the meeting, and notes that become action items.
 - **Action items:** open actions and blockers in one place.
-- **Check data:** find duplicate effective dates in a table, such as provider records.
 
 ## Use it
 
@@ -17,7 +16,7 @@ Open [the web page](https://skwilson-2376.github.io/BusinessAnalysis_AI/), or do
 
 New here? Choose **Show me how** for a three-step guide.
 
-The names, projects and provider records you see at first are made up.
+The names, projects and processes you see at first are made up.
 
 ## Your data
 
