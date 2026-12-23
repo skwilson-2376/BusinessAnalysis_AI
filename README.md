@@ -4,7 +4,7 @@ A single web page for business analysis work. It runs in your browser, with no a
 
 ## What it does
 
-- **Top projects:** rank projects by cost of delay divided by job size (WSJF).
+- **Top projects:** rank projects by cost of delay divided by job size (WSJF). Drag the sliders to see the ranking change as you go.
 - **Analyze a request:** turn a rough request into an epic, user stories and starting scores.
 - **Process analysis:** map a process, find the waiting and handoffs, and compare an improved version.
 - **Meetings:** agendas, a timer, and notes that become action items.
@@ -14,6 +14,8 @@ A single web page for business analysis work. It runs in your browser, with no a
 ## Use it
 
 Open [the web page](https://skwilson-2376.github.io/BusinessAnalysis_AI/), or download `index.html` and open it in a browser on a computer.
+
+New here? Choose **Show me how** for a three-step guide.
 
 The names, projects and provider records you see at first are made up.
 

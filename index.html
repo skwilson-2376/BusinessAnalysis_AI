@@ -63,15 +63,40 @@ dialog::backdrop{background:#0008}
 footer{padding-block:20px 40px;border-top:1px solid var(--line)}a{color:var(--blue)}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}.diff{color:var(--bad);font-weight:600}.scroll{overflow-x:auto}#dgroups h3{margin-top:26px}#csv{font:14px/1.5 ui-monospace,Menlo,monospace}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:1fr 1fr}#rank button{grid-template-columns:28px minmax(0,1fr) 50px}#rank .bar{grid-column:2/4;grid-row:2;height:10px}}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+#welcome{margin-bottom:28px;padding:20px 22px}#welcome p{margin:6px 0 14px}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.goals button{text-align:left;padding:14px;display:block}.goals b{display:block;font-weight:600}.goals span{font-weight:400;font-size:14px;color:var(--soft)}
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,350px);gap:24px 40px;align-items:start;margin-top:22px}.live #rank{margin-top:0}
+#rank button.on{background:var(--fill);box-shadow:-10px 0 0 var(--fill),10px 0 0 var(--fill)}
+#try{background:var(--fill);border-radius:4px;padding:18px 20px;position:sticky;top:12px}#try label{margin-top:12px}
+.sl{display:flex;justify-content:space-between}input[type=range]{padding:0;border:0;background:none;accent-color:var(--blue);min-height:36px;margin:0!important;cursor:pointer}
+#trynow{font:500 24px/1.2 Spectral,Georgia,serif;margin:14px 0 2px}#trywas{margin:0 0 12px;min-height:1.55em}
+.map{position:relative;height:270px;margin:14px 0 34px 40px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.map .gy{position:absolute;left:0;right:0;border-top:1px solid var(--line);opacity:.6}.map .ty,.map .tx{position:absolute;font-size:13px;color:var(--soft)}.map .ty{right:100%;transform:translate(-8px,-50%)}.map .tx{top:100%;transform:translate(-50%,5px)}
+.map button{position:absolute;width:32px;height:32px;min-height:0;margin:-16px;padding:0;border-radius:50%;background:var(--soft);color:var(--bg);border:2px solid var(--bg);font-size:14px;line-height:1;transition:left .25s,top .25s}.map button::after{content:"";position:absolute;inset:-7px}.map button.on{background:var(--blue);color:var(--on);z-index:2}.map button:hover{border-color:var(--ink)}
+#mapinfo{min-height:3.1em;margin:0}
+.flow{display:flex;gap:2px;height:44px;margin-top:8px}.flow button{min-width:9px;min-height:0;padding:0;border:0;border-radius:2px;background:var(--soft);color:var(--bg);font-size:14px;overflow:hidden}.flow button.slow,.flow button:hover,.flow button:focus-visible{background:var(--blue);color:var(--on)}
+#flowinfo{min-height:1.55em}.cut{max-width:560px;margin:18px 0}
+.dbars{display:grid;gap:4px;margin:0 0 10px;max-width:640px}.dbars button{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 40px;gap:12px;align-items:center;text-align:left;border-color:transparent;padding:6px 10px;font-weight:400}.dbars button[aria-pressed=true]{border-color:var(--ink);font-weight:600}.dbars i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--blue)}.dbars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#guide{position:fixed;right:20px;bottom:20px;width:min(400px,calc(100vw - 32px));background:var(--ink);color:var(--bg);padding:18px 20px;border-radius:6px;z-index:8;box-shadow:0 6px 30px #0005}#guide p{margin:4px 0 14px}#guide button{background:none;color:inherit;border-color:currentColor}#guide button.go{background:var(--bg);color:var(--ink)}#guide button:focus-visible{outline-color:var(--bg);outline-offset:3px}
+.spot{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+@media(max-width:860px){.live{grid-template-columns:minmax(0,1fr)}#try{order:-1;position:static}.goals{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){#guide{right:16px;bottom:16px}body.guiding{padding-bottom:240px}.dbars button{grid-template-columns:minmax(0,130px) minmax(0,1fr) 32px}}
+@media(max-width:420px){.goals{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.map button{transition:none}}
 </style></head><body>
-<header><h1>Business analysis workbench</h1>
+<header><div class="hd"><h1>Business analysis workbench</h1><button id="showwelcome">Show me how</button></div>
 <nav aria-label="Steps"><a href="#projects">Top projects</a><a href="#analyze">Analyze a request</a><a href="#process">Process analysis</a><a href="#meetings">Meetings</a><a href="#actions">Action items <span id="count"></span></a><a href="#data">Check data</a></nav></header>
 <main>
+<div id="welcome" class="note" hidden><div class="row top"><h2>What do you want to do?</h2><button id="nowelcome" class="link">Skip and look around</button></div><p>Pick one for a quick three-step guide, using made-up examples.</p>
+<div class="goals"><button data-goal="projects"><b>Decide what to do first</b><span>Rank projects by value and effort</span></button><button data-goal="process"><b>Speed up a process</b><span>Find where work sits waiting</span></button><button data-goal="meetings"><b>Run a team meeting</b><span>Agenda, timer and action items</span></button><button data-goal="data"><b>Check a table</b><span>Find duplicate effective dates</span></button></div></div>
 <p id="status" class="note" role="status">Loading your projects…</p>
 
 <section id="v-projects" hidden>
-<div class="row top"><div><h2 id="headline">Top projects</h2><p class="soft">Highest score goes first. Select a project to change its scores or details.</p></div><button id="add">Add a project</button></div>
-<ol id="rank"></ol>
+<div class="row top"><div><h2 id="headline">Top projects</h2><p class="soft">Highest score goes first. Select a project, then drag its scores to see what changes.</p></div><button id="add">Add a project</button></div>
+<div class="live"><div><ol id="rank"></ol></div>
+<div id="try"><h3>Try different scores</h3><label>Project<select id="trypick"></select></label><div id="trysliders"><label for="r-bv" class="sl"><span>Business value</span><output id="o-bv" for="r-bv"></output></label><input type="range" id="r-bv" data-k="bv" min="0" max="6" step="1"><label for="r-tc" class="sl"><span>Time criticality</span><output id="o-tc" for="r-tc"></output></label><input type="range" id="r-tc" data-k="tc" min="0" max="6" step="1"><label for="r-rr" class="sl"><span>Risk or opportunity</span><output id="o-rr" for="r-rr"></output></label><input type="range" id="r-rr" data-k="rr" min="0" max="6" step="1"><label for="r-size" class="sl"><span>Job size</span><output id="o-size" for="r-size"></output></label><input type="range" id="r-size" data-k="size" min="0" max="6" step="1"></div><p id="trynow" aria-live="polite"></p><p id="trywas" class="small soft"></p><div class="row"><button class="go" id="trysave">Save scores</button><button id="tryreset">Reset</button><button id="tryedit" class="link">Edit details</button></div></div></div>
+<div id="mapbox" style="margin-top:32px"><h3>Value against effort</h3><p class="soft small">Cost of delay goes up the side and job size goes along the bottom. Top left is the best place to start.</p><div id="map" class="map"></div><p id="mapinfo" class="small"></p></div>
 <div id="scalehint"></div>
 <p id="samplenote" class="soft small" hidden>Projects marked “sample” are made up. <button class="link" id="clearsample">Remove all sample items</button></p>
 <details><summary>How the score works</summary><p>The score is WSJF, or weighted shortest job first: cost of delay divided by job size. Cost of delay adds up business value, time criticality, and risk reduction or opportunity.</p><p>Score one column at a time, giving the smallest item a 1 and rating the rest against it. Scores only mean something next to each other. If a small job will take long because of scarce people or dependencies, score its size by how long it will take.</p></details>
@@ -89,6 +114,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <div id="prbody">
 <div class="figs" id="figs"></div>
 <div id="compare"></div><p class="key small soft"><i></i>Waiting &nbsp; <i class="w"></i>Hands-on work</p>
+<div id="flowbox"><h3 style="margin-top:28px">Where the time goes</h3><div id="flow" class="flow"></div><p id="flowinfo" class="small soft"></p>
+<div id="cutbox" class="cut"><label for="cut" class="sl"><span>What if waiting were cut by</span><output id="cuto" for="cut"></output></label><input type="range" id="cut" min="0" max="100" step="5" value="0"><p id="cutr" aria-live="polite"></p></div></div>
 <h3 style="margin-top:28px">Steps</h3><p class="soft small">Select a step to change it or plan its improvement. Times are working hours, 8 to a day.</p>
 <ol id="steps"></ol>
 <div class="row"><button id="addstep">Add a step</button><button class="ai" id="improve">Suggest improvements</button><button id="stopimprove" hidden>Stop</button><button id="toproject">Add to top projects</button><button id="copypr">Copy analysis</button><button class="link err" id="delpr">Delete process</button></div>
@@ -123,7 +150,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <div class="stackv"><fieldset><legend>Which columns must match?</legend><p class="soft small">For healthcare provider data, include location and network if one provider can start at several on the same day.</p><div class="pick" id="keys"></div></fieldset>
 <div class="four" style="grid-template-columns:1fr 1fr"><label>Effective date column<select id="datecol"></select></label><label>Dates like 03/04/2026<select id="dmy"><option value="m">Month first</option><option value="d">Day first</option></select></label></div>
 <div id="dres" aria-live="polite"></div></div></div>
-<div id="dgroups" style="margin-top:28px"></div></section>
+<div id="dbars" class="dbars" style="margin-top:28px" hidden></div><div id="dgroups"></div></section>
 </main>
 <footer class="small soft"><p><b>Your work is saved in this browser on this computer only.</b> Nothing is sent anywhere. Clearing your browser’s data erases it, so save a backup file often.</p><div class="row"><button id="backup">Save a backup</button><button id="restore">Restore a backup</button><input id="rfile" type="file" accept=".json,application/json" hidden></div></footer>
 
@@ -149,6 +176,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 <p class="note">It includes what you typed and may include project or process details. Only paste it into a tool you’re allowed to share them with.</p>
 <label>2. Paste the whole answer here<textarea id="aia" rows="6" spellcheck="false"></textarea></label><p id="aierr" class="err small" role="alert"></p>
 <div class="row"><button class="go" id="aiuse">Use this answer</button><button id="aicancel">Cancel</button></div></div></dialog>
+<div id="guide" role="region" aria-label="Guide" hidden><small id="gn"></small><p id="gt" aria-live="polite"></p><div class="row"><button class="go" id="gnext">Next</button><button id="gback">Back</button><button id="gend">Close guide</button></div></div>
 <div id="toast" role="status" hidden></div>
 <script>{
 // Stands in for the online version's storage and AI. Everything stays in this browser.
@@ -204,7 +232,7 @@ async function put(c,o){if(wait())return false;const {id,...body}=o;if(!db){cons
 async function drop(c,id){if(wait())return false;if(!db){D[c]=D[c].filter(x=>x.id!==id);draw();return true}try{await db.doc(c+'/'+id).delete();return true}catch(e){toast('That didn’t delete. '+(e?.code==='invalid_argument'?VIEWONLY:'Please try again.'));return false}}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch{toast('Your browser blocked copying')}}
 
-function drawProjects(){const a=active(),done=D.projects.filter(p=>p.state==='Done'),mx=Math.max(1,...a.map(score));
+function drawList(){const a=active(),done=D.projects.filter(p=>p.state==='Done'),mx=Math.max(1,...a.map(score));
  $('headline').textContent=a.length?a[0].name+' comes first':'Rank your top projects';
  $('rank').innerHTML=a.map((p,i)=>`<li><button data-p="${esc(p.id)}"><span class="n">${i+1}</span><span><b>${esc(p.name)}</b><small class="soft">${esc(p.state)}${p.owner?', '+esc(p.owner):''}${p.sample?' (sample)':''}</small></span><span class="bar"><i style="width:${score(p)/mx*100}%"></i></span><span class="v">${score(p).toFixed(1)}</span></button></li>`).join('')
  +done.map(p=>`<li><button data-p="${esc(p.id)}"><span class="n">✓</span><span><b>${esc(p.name)}</b><small class="soft">Done</small></span></button></li>`).join('')
@@ -299,7 +327,7 @@ const after=l=>l.filter(x=>x.act!=='remove').map(x=>x.act==='change'?{...x,wait:
 function measure(l){const wait=sum(l.map(x=>x.wait||0)),work=sum(l.map(x=>x.work||0)),who=l.map(x=>String(x.who||'').trim().toLowerCase()).filter(Boolean);
  return{wait,work,total:wait+work,eff:wait+work?work/(wait+work):null,hand:who.filter((w,i)=>i&&w!==who[i-1]).length,rft:l.length&&l.every(x=>has(x.ca))?l.reduce((a,x)=>a*x.ca/100,1):null,gaps:l.filter(x=>!has(x.wait)||!has(x.work)).length}}
 const seg=(x,mx)=>`<span class="seg"><i style="width:${mx?(x.wait||0)/mx*100:0}%"></i><i class="w" style="width:${mx?(x.work||0)/mx*100:0}%"></i></span>`;
-function drawProcess(){const P=[...D.processes].sort((a,b)=>String(a.name).localeCompare(b.name));if(!proc())cur=P[0]?.id??null;
+function drawSteps(){const P=[...D.processes].sort((a,b)=>String(a.name).localeCompare(b.name));if(!proc())cur=P[0]?.id??null;
  const opts=P.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}${p.sample?' (sample)':''}</option>`).join('');if($('prsel').dataset.o!==opts){$('prsel').innerHTML=opts;$('prsel').dataset.o=opts}if(cur)$('prsel').value=cur;
  $('prpick').hidden=P.length<2;$('prbody').hidden=!cur;if(!cur){$('prhead').textContent='Process analysis';$('prsub').textContent='See where work waits, changes hands or gets sent back, then plan a better version. Start with a new process below.';return}
  const l=stepsOf(cur),n=after(l),a=measure(l),b=measure(n),slow=l.filter(x=>x.wait>0).sort((x,y)=>y.wait-x.wait)[0],changed=l.some(x=>x.act==='change'||x.act==='remove');
@@ -373,22 +401,24 @@ function toDate(v,dayFirst){let y,m,d,k;v=v.trim();
  else if(k=v.match(/^([a-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})$/i))[m,d,y]=[MON.indexOf(k[1].toLowerCase())+1,k[2],k[3]];
  else if(/^\d{5}(\.\d+)?$/.test(v)){const x=new Date(Date.UTC(1899,11,30)+Math.floor(+v)*864e5);[y,m,d]=[x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate()]}else return null;
  y=+y;m=+m;d=+d;if(y<100)y+=y<70?2000:1900;const x=new Date(Date.UTC(y,m-1,d));return x.getUTCFullYear()===y&&x.getUTCMonth()===m-1&&x.getUTCDate()===d?`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`:null}
-function load(fresh){const {rows,open}=parse($('csv').value),old=tab?.h.join('|');$('dres').innerHTML=$('dgroups').innerHTML='';rep=null;
+function load(fresh){const {rows,open}=parse($('csv').value),old=tab?.h.join('|');$('dres').innerHTML=$('dgroups').innerHTML='';rep=null;$('dbars').hidden=true;
  if(rows.length<2){tab=null;$('keys').innerHTML='<p class="soft">Add a table to see its columns.</p>';$('datecol').innerHTML='';$('csvnote').textContent=rows.length?'Only one row found. Include the column names and at least one record.':'';return}
  const w=Math.max(...rows.map(r=>r.c.length)),h=Array.from({length:w},(_,i)=>rows[0].c[i]||'Column '+(i+1));tab={h,rows:rows.slice(1)};
  $('csvnote').textContent=`${tab.rows.length} records found.${$('csv').value===made.t?made.n:''}${open?' A quotation mark is never closed, so some rows may have run together.':''}`;
  if(fresh||old!==h.join('|')){let e=h.findIndex(x=>/eff/i.test(x)&&!/end/i.test(x));if(e<0)e=h.findIndex(x=>/start|date/i.test(x));if(e<0)e=h.length-1;let k=h.findIndex((x,i)=>i!==e&&/(^|[^a-z])(id|npi|code|key|number|no|sku)([^a-z]|$)|id$/i.test(x));if(k<0)k=h.findIndex((x,i)=>i!==e);const npi=h.findIndex((x,i)=>i!==e&&/npi|provider.?(id|number)/i.test(x)),ks=new Set([npi<0?k:npi]);if(npi>=0)for(const t of [/^(practice |service )?(location|site)([ _-]?(id|code|number))?$/i,/^(network|plan|product)([ _-]?(id|code|name))?$/i]){const f=h.findIndex((x,i)=>i!==e&&t.test(x));if(f>=0)ks.add(f)}
  $('keys').innerHTML=h.map((x,i)=>`<label><input type="checkbox" id="k-${i}" value="${i}" ${ks.has(i)?'checked':''}><span>${esc(x)}</span></label>`).join('');$('datecol').innerHTML=h.map((x,i)=>`<option value="${i}">${esc(x)}</option>`).join('');$('datecol').value=e}
  check()}
-function check(){if(!tab)return;const dc=+$('datecol').value,ks=[...$('keys').querySelectorAll('input:checked')].map(x=>+x.value).filter(i=>i!==dc),dayF=$('dmy').value==='d',g=new Map,bad=[],nokey=[];rep=null;$('dgroups').innerHTML='';
+let chk=null;
+function check(){chk=null;checkRows();drawBars()}
+function checkRows(){if(!tab)return;const dc=+$('datecol').value,ks=[...$('keys').querySelectorAll('input:checked')].map(x=>+x.value).filter(i=>i!==dc),dayF=$('dmy').value==='d',g=new Map,bad=[],nokey=[];rep=null;$('dgroups').innerHTML='';
  if(!ks.length){$('dres').innerHTML='<p class="note">Choose at least one column that identifies an item, such as an ID.</p>';return}
  for(const r of tab.rows){const raw=r.c[dc]||'',k=ks.map(i=>r.c[i]||''),d=toDate(raw,dayF);if(k.some(x=>!x))nokey.push(r);if(!d)bad.push(r);if(!d||k.some(x=>!x))continue;const id=JSON.stringify([k.map(x=>x.toLowerCase()),d]);g.has(id)||g.set(id,{k,d,rows:[]});g.get(id).rows.push(r)}
  const dup=[...g.values()].filter(x=>x.rows.length>1).map(x=>{x.diff=tab.h.map((_,i)=>i!==dc&&!ks.includes(i)&&new Set(x.rows.map(r=>r.c[i]||'')).size>1);x.conf=x.diff.some(Boolean);return x}).sort((a,b)=>b.conf-a.conf);
  const conf=dup.filter(x=>x.conf).length,pl=(n,a,b)=>`${n} ${n===1?a:b}`;
- $('dres').innerHTML=`<div class="note"><h3>${dup.length?pl(dup.length,'duplicate effective date','duplicate effective dates')+' found':'No duplicate effective dates found'}</h3><p class="soft small">Compared rows with the same ${esc(ks.map(i=>tab.h[i]).join(', '))} and effective date.</p><ul class="plain">${dup.length?`<li>${pl(conf,'has','have')} different values, so someone must decide which row is right</li><li>${pl(dup.length-conf,'is a repeated row','are repeated rows')} with the same values</li>`:''}<li>${pl(bad.length,'row has','rows have')} a missing or unreadable date${bad.length?' and couldn’t be checked':''}</li>${nokey.length?`<li>${pl(nokey.length,'row is','rows are')} missing an identifier and couldn’t be checked</li>`:''}</ul>${dup.length||bad.length||nokey.length?'<button id="copyrep">Copy results</button>':''}</div>`;
+ chk={conf,same:dup.length-conf,bad:bad.length,nokey:nokey.length};$('dres').innerHTML=`<div class="note"><h3>${dup.length?pl(dup.length,'duplicate effective date','duplicate effective dates')+' found':'No duplicate effective dates found'}</h3><p class="soft small">Compared rows with the same ${esc(ks.map(i=>tab.h[i]).join(', '))} and effective date.</p><ul class="plain">${dup.length?`<li>${pl(conf,'has','have')} different values, so someone must decide which row is right</li><li>${pl(dup.length-conf,'is a repeated row','are repeated rows')} with the same values</li>`:''}<li>${pl(bad.length,'row has','rows have')} a missing or unreadable date${bad.length?' and couldn’t be checked':''}</li>${nokey.length?`<li>${pl(nokey.length,'row is','rows are')} missing an identifier and couldn’t be checked</li>`:''}</ul>${dup.length||bad.length||nokey.length?'<button id="copyrep">Copy results</button>':''}</div>`;
  const nice=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}),tbl=(rs,df)=>`<div class="scroll"><table><thead><tr><th>Line</th>${tab.h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rs.slice(0,50).map(r=>`<tr><td>${r.n}</td>${tab.h.map((_,i)=>`<td${df?.[i]?' class="diff"':''}>${esc(r.c[i]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${rs.length>50?`<p class="soft">Showing 50 of ${rs.length} rows. Copy results has them all.</p>`:''}`;
  const name=x=>ks.map((i,j)=>tab.h[i]+' '+x.k[j]).join(', ');
- $('dgroups').innerHTML=dup.slice(0,100).map(x=>`<h3>${esc(name(x))}, effective ${esc(nice(x.d))}</h3><p>${x.conf?'Different values: '+esc(tab.h.filter((_,i)=>x.diff[i]).join(', '))+'. Decide which row to keep.':'Same values in every row, so one can probably go.'}</p>${tbl(x.rows,x.diff)}`).join('')+(dup.length>100?`<p class="soft">Showing the first 100 of ${dup.length}. Copy results has them all.</p>`:'')+(bad.length?`<h3>Missing or unreadable dates</h3>${tbl(bad)}`:'')+(nokey.length?`<h3>Missing identifier</h3>${tbl(nokey)}`:'');
+ $('dgroups').innerHTML=[...dup.filter(x=>x.conf).slice(0,100),...dup.filter(x=>!x.conf).slice(0,100)].map(x=>`<div data-g="${x.conf?'conf':'same'}"><h3>${esc(name(x))}, effective ${esc(nice(x.d))}</h3><p>${x.conf?'Different values: '+esc(tab.h.filter((_,i)=>x.diff[i]).join(', '))+'. Decide which row to keep.':'Same values in every row, so one can probably go.'}</p>${tbl(x.rows,x.diff)}</div>`).join('')+(dup.length>100?`<p class="soft">Showing up to 100 of each kind. Copy results has them all.</p>`:'')+(bad.length?`<div data-g="bad"><h3>Missing or unreadable dates</h3>${tbl(bad)}</div>`:'')+(nokey.length?`<div data-g="nokey"><h3>Missing identifier</h3>${tbl(nokey)}</div>`:'');
  const cell=v=>/^[=+@]|^-(?!\d)/.test(v)?"'"+v:v,ln=(t,r)=>[t,r.n,...tab.h.map((_,i)=>cell(r.c[i]||'').replace(/[\t\n]/g,' '))].join('\t');
  rep=[['Issue','Line',...tab.h].join('\t'),...dup.flatMap(x=>x.rows.map(r=>ln(x.conf?'Duplicate date, different values':'Duplicate date, same values',r))),...bad.map(r=>ln('Missing or unreadable date',r)),...nokey.map(r=>ln('Missing identifier',r))].join('\n')}
 let ct;$('csv').addEventListener('input',()=>{clearTimeout(ct);ct=setTimeout(load,250)});for(const i of ['keys','datecol','dmy'])$(i).addEventListener('change',check);
@@ -411,5 +441,70 @@ async function connect(){const use=window.claude?.use;if(!use){linking=false;$('
  try{db=await use('db')}catch{}linking=false;
  if(!db){clearTimeout(slow);$('status').textContent='This browser is blocking saved data, so changes last only until you close the page. Save a backup before you leave.';draw();return}
  const got=new Set;for(const c of Object.keys(D))db.collection(c).onSnapshot(s=>{D[c]=s.docs.map(d=>({...d.data(),id:d.id}));draw();if(!s.metadata.fromCache)got.add(c);if(got.size===Object.keys(D).length){clearTimeout(slow);$('status').hidden=true}},()=>{clearTimeout(slow);$('status').hidden=false;$('status').textContent='Your saved data could not be read.'})}
+// Live visuals and the guided start. Runs inside the page's main script.
+const DIMS=['bv','tc','rr','size'],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let sel=null,trial=null,only='';
+const live=()=>D.projects.filter(p=>p.state!=='Done'),byScore=l=>[...l].sort((a,b)=>score(b)-score(a)||String(a.name).localeCompare(b.name)),scoresOf=p=>Object.fromEntries(DIMS.map(k=>[k,near(+p[k]||1)]));
+const tried=()=>live().map(p=>trial&&p.id===sel?{...p,...trial}:p);
+
+function drawProjects(){const tops=new Map([...$('rank').querySelectorAll('[data-p]')].map(b=>[b.dataset.p,b.getBoundingClientRect().top])),focus=document.activeElement?.dataset?.p;
+ if(!live().some(p=>p.id===sel)){sel=byScore(live())[Math.min(3,live().length-1)]?.id??null;trial=null}
+ const keepD=D.projects;D.projects=D.projects.map(p=>trial&&p.id===sel?{...p,...trial}:p);try{drawList()}finally{D.projects=keepD}
+ for(const b of $('rank').querySelectorAll('[data-p]')){const on=b.dataset.p===sel;b.classList.toggle('on',on);if(live().some(p=>p.id===b.dataset.p))b.setAttribute('aria-pressed',on);if(b.dataset.p===focus)b.focus({preventScroll:true});
+  const d=(tops.get(b.dataset.p)??NaN)-b.getBoundingClientRect().top;if(d&&!isNaN(d)&&!calm)b.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:260,easing:'ease-out'})}
+ drawTry();drawMap()}
+function drawTry(){const has=sel!==null;$('try').hidden=$('mapbox').hidden=!has;if(!has)return;const p=live().find(x=>x.id===sel),v=trial||scoresOf(p),now=byScore(tried()),was=byScore(live()),r=l=>l.findIndex(x=>x.id===sel)+1;
+ const o=was.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');if($('trypick').dataset.o!==o){$('trypick').innerHTML=o;$('trypick').dataset.o=o}$('trypick').value=sel;
+ for(const k of DIMS){const e=$('r-'+k),i=SCALE.indexOf(v[k]);if(+e.value!==i)e.value=i;e.setAttribute('aria-valuetext',v[k]);$('o-'+k).textContent=v[k]}
+ $('trynow').textContent=`Score ${score(v).toFixed(1)}, rank ${r(now)} of ${now.length}`;$('trywas').textContent=trial?`Saved score ${score(p).toFixed(1)}, rank ${r(was)}`:'Drag a slider to see what would change';$('trysave').disabled=$('tryreset').disabled=!trial}
+function drawMap(){const l=byScore(tried());if(!l.length)return;const top=Math.max(20,Math.ceil(Math.max(...l.map(cod))/10)*10),H=270,seen=[];
+ const pts=l.map((p,i)=>{const x=Math.max(0,SCALE.indexOf(near(+p.size||1))),y=(1-cod(p)/top)*H;let dx=0;while(seen.some(s=>s.x===x&&s.dx===dx&&Math.abs(s.y-y)<34))dx=dx<=0?34-dx:-dx;if(x===6&&dx>0)dx=-dx;seen.push({x,y,dx});return{p,i,x,y,dx}});
+ const box=$('map'),id=document.activeElement?.dataset?.m;if(!box.dataset.top){box.innerHTML=SCALE.map((s,i)=>`<span class="tx" style="left:${(i+.5)/7*100}%">${s}</span>`).join('')+'<span id="yt"></span>'}
+ if(box.dataset.top!==String(top)){box.dataset.top=top;$('yt').innerHTML=[0,top/2,top].map(v=>`<span class="ty" style="top:${(1-v/top)*100}%">${v}</span>${v?`<span class="gy" style="top:${(1-v/top)*100}%"></span>`:''}`).join('')}
+ const old=new Map([...box.querySelectorAll('[data-m]')].map(b=>[b.dataset.m,b]));
+ for(const t of pts){let b=old.get(t.p.id);old.delete(t.p.id);if(!b){b=document.createElement('button');b.type='button';b.dataset.m=t.p.id;box.append(b)}b.style.left=`calc(${(t.x+.5)/7*100}% + ${t.dx}px)`;b.style.top=t.y+'px';b.textContent=t.i+1;b.classList.toggle('on',t.p.id===sel);b.setAttribute('aria-pressed',t.p.id===sel);b.setAttribute('aria-label',about(t.p,t.i))}
+ for(const b of old.values())b.remove();info(id||sel)}
+const about=(p,i)=>`${i+1}. ${p.name}: cost of delay ${cod(p)}, job size ${p.size}, score ${score(p).toFixed(1)}`;
+function info(id){const l=byScore(tried()),i=l.findIndex(p=>p.id===id);$('mapinfo').textContent=i<0?'':about(l[i],i)}
+function choose(id,go){if(id!==sel){sel=id;trial=null}drawProjects();if(go&&innerWidth<=860)$('try').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}
+$('rank').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=D.projects.find(x=>x.id===b.dataset.p);p.state==='Done'?edit(p):choose(p.id,true)};
+$('trypick').onchange=e=>choose(e.target.value);
+$('try').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const p=live().find(x=>x.id===sel),s=scoresOf(p);trial={...(trial||s),[k]:SCALE[+e.target.value]};if(DIMS.every(d=>trial[d]===s[d]))trial=null;drawProjects()});
+$('tryreset').onclick=()=>{trial=null;drawProjects();$('r-bv').focus()};
+$('trysave').onclick=async()=>{const p=live().find(x=>x.id===sel),t=trial;if(!t)return;trial=null;if(await put('projects',{...p,...t}))toast('Scores saved',()=>put('projects',p));else{trial=t;drawProjects()}};
+$('tryedit').onclick=()=>{const t=trial;edit(live().find(x=>x.id===sel));if(t){for(const k of DIMS)$('p-'+k).value=t[k];calc()}};
+$('edit').addEventListener('submit',()=>{if(editing?.id===sel){trial=null;drawProjects()}});
+$('map').onclick=e=>{const b=e.target.closest('[data-m]');if(b)choose(b.dataset.m)};
+for(const v of ['pointerover','focusin'])$('map').addEventListener(v,e=>{const b=e.target.closest('[data-m]');if(b)info(b.dataset.m)});$('map').addEventListener('pointerleave',()=>info(sel));
+
+function drawProcess(){drawSteps();const l=cur?stepsOf(cur):[],a=measure(l);$('flowbox').hidden=!a.total;if(!a.total)return;const slow=Math.max(...l.map(x=>x.wait||0)),f=document.activeElement?.dataset?.f;
+ $('flow').innerHTML=l.map((x,i)=>{const t=(x.wait||0)+(x.work||0);return t?`<button type="button" data-f="${esc(x.id)}" class="${x.wait&&x.wait===slow?'slow':''}" style="flex:${t} 1 0" aria-label="${esc(tell(x,i))}">${t/a.total>.05?i+1:''}</button>`:''}).join('');if(f)$('flow').querySelector(`[data-f="${CSS.escape(f)}"]`)?.focus();$('flowinfo').textContent='Select a block to open that step. Blue is the longest wait.';cutNow()}
+const tell=(x,i)=>`Step ${i+1}, ${x.name}: waiting ${has(x.wait)?hrs(x.wait):'unknown'}, hands-on ${has(x.work)?hrs(x.work):'unknown'}`;
+function cutNow(){const a=measure(stepsOf(cur)),c=+$('cut').value/100,w=a.wait*(1-c),t=w+a.work;$('cut').setAttribute('aria-valuetext',$('cut').value+'%');$('cuto').textContent=$('cut').value+'%';$('cutr').textContent=c?`Total time falls from ${hrs(a.total)} to ${hrs(t)}. Flow efficiency goes from ${pct(a.eff)} to ${pct(t?a.work/t:0)}.`:`Today it takes ${hrs(a.total)}, with ${pct(a.eff)} flow efficiency.`}
+$('cut').oninput=cutNow;
+$('flow').onclick=e=>{const b=e.target.closest('[data-f]');if(b)editStep(D.steps.find(x=>x.id===b.dataset.f))};
+for(const v of ['pointerover','focusin'])$('flow').addEventListener(v,e=>{const b=e.target.closest('[data-f]');if(b)$('flowinfo').textContent=b.getAttribute('aria-label')});
+
+function drawBars(){const c=chk;$('dbars').hidden=!c||!Object.values(c).some(Boolean);if($('dbars').hidden)return;const n={conf:'Different values',same:'Repeated rows',bad:'Bad dates',nokey:'Missing identifier'},mx=Math.max(...Object.values(c));if(!c[only])only='';
+ $('dbars').innerHTML=Object.entries(n).filter(([k])=>c[k]).map(([k,t])=>`<button type="button" id="b-${k}" data-b="${k}" aria-pressed="${only===k}"><span>${t}</span><i style="width:${c[k]/mx*100}%"></i><span>${c[k]}</span></button>`).join('')+`<p class="small soft">${only?'Showing one kind. Select it again to show everything.':'Select a bar to show only those rows.'}</p>`;
+ for(const g of $('dgroups').querySelectorAll('[data-g]'))g.hidden=!!only&&g.dataset.g!==only}
+$('dbars').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;only=only===b.dataset.b?'':b.dataset.b;drawBars();$('b-'+b.dataset.b).focus()};
+
+// Guided start
+const GUIDES={projects:[['trysliders','Drag “Job size” to the left. The project moves up the list as its score rises, because small jobs with a high cost of delay go first.'],['map','Each dot is a project, numbered by rank. The best ones to start sit at the top left. Select a dot to try its scores.'],['add','Add your own project here and score it against the others. When you’re ready, remove the sample items under the list.']],
+process:[['flow','This is the whole process from start to finish. Each block is a step, and wider blocks take longer. Select one to see or change it.'],['cutbox','Drag this to see how much faster everything gets if work spends less time waiting.'],['newpr','Open this to map your own process. You can add steps by hand or paste in an AI assistant’s draft.']],
+meetings:[['types','Pick the meeting you’re about to run. The agenda and timer change to match.'],['clock','Start the timer when you begin. You can change the minutes.'],['notes','Type notes as you go. Save them, or turn them into action items with an AI assistant.']],
+data:[['csv','This is random made-up data. Paste your own table over it, or choose a CSV file. It never leaves your computer.'],['keys','Choose which columns must match for two rows to count as the same record.'],['dbars','Select a bar to see just those rows. “Copy results” gives you the full list for a spreadsheet.']]};
+let guide=null;const mem=(v)=>{try{if(v===undefined)return localStorage.getItem('baw-welcome');localStorage.setItem('baw-welcome',v)}catch{return null}};
+const unspot=()=>document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));
+function step1(){unspot();const {g,i}=guide,l=GUIDES[g],[id,t]=l[i];let e=$(id);if(!e||!e.offsetParent)e=$('v-'+g);e.classList.add('spot');e.scrollIntoView({behavior:calm?'auto':'smooth',block:innerWidth<=700?'start':'center'});$('gn').textContent=`Step ${i+1} of ${l.length}`;$('gt').textContent=t;$('gback').hidden=!i;$('gnext').textContent=i===l.length-1?'Done':'Next'}
+function startGuide(g){welcome(false);location.hash=g;route();guide={g,i:0};$('guide').hidden=false;document.body.classList.add('guiding');step1();$('gnext').focus({preventScroll:true})}
+function endGuide(){if(!guide)return;guide=null;unspot();$('guide').hidden=true;document.body.classList.remove('guiding')}
+function welcome(on){$('welcome').hidden=!on;if(!on)mem('off')}
+$('gnext').onclick=()=>{if(guide.i===GUIDES[guide.g].length-1)return endGuide();guide.i++;step1()};$('gback').onclick=()=>{guide.i--;step1();if(!guide.i)$('gnext').focus({preventScroll:true})};$('gend').onclick=endGuide;
+$('welcome').onclick=e=>{const g=e.target.closest('[data-goal]')?.dataset.goal;if(g)startGuide(g);else if(e.target.closest('#nowelcome'))welcome(false)};
+$('showwelcome').onclick=()=>{endGuide();welcome(true);scrollTo({top:0,behavior:calm?'auto':'smooth'});$('welcome').querySelector('button').focus({preventScroll:true})};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))endGuide()});addEventListener('hashchange',()=>{if(guide&&location.hash!=='#'+guide.g)endGuide()});
+$('welcome').hidden=mem()==='off';
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script></body></html>
