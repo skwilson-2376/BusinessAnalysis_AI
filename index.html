@@ -123,18 +123,26 @@ main>nav.sub{border:0;gap:8px;margin:0 0 24px}main>nav.sub[hidden]{display:none}
 #nextstep{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}#nextgo{margin-left:auto;padding:11px 18px;border-radius:4px;background:var(--blue);color:var(--on);font-weight:500;text-decoration:none}
 h2[tabindex]:focus{outline:none}#mapbox summary{font:500 20px/1.1 Spectral,Georgia,serif;padding-block:14px}
 @media(max-width:700px){#path a{grid-template-columns:44px minmax(0,1fr);padding-inline:0}#anytime a{grid-template-columns:minmax(0,1fr);padding-inline:0}#path em{grid-column:2;text-align:left}#anytime em{text-align:left}#path li+li::before{left:21px}}
+#tutsteps{list-style:none;margin:20px 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--soft)}#tutsteps li{display:flex;gap:8px;align-items:center}#tutsteps span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--soft);font-size:14px}
+#tutsteps .now{color:var(--ink);font-weight:600}#tutsteps .now span,#tutsteps .past span{background:var(--deep);border-color:var(--deep);color:var(--ondeep)}#tuth:focus{outline:none}#tutform b{font-weight:600}#tutform .note p{margin:4px 0 0;overflow-wrap:anywhere}
+#tuttree ol{list-style:none;padding:0;margin:12px 0 0}#tuttree li+li{margin-top:18px;position:relative}#tuttree li+li::before{content:"";position:absolute;left:24px;top:-18px;height:18px;border-left:2px solid var(--line)}
+.tutbox{padding:10px 14px;border-radius:6px;border:1px solid var(--line);overflow-wrap:anywhere}.tutbox small,.tutbox span{display:block}.tutbox small{color:var(--ink)}.tutbox .link{min-height:32px;padding:2px 0;font-size:14px}
+.tutbox.epic{background:var(--p4)}.tutbox.ftr{background:var(--p1)}.tutbox.req{background:var(--p3)}
+#learn{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;margin-top:22px;padding:16px 18px;border-radius:6px;background:var(--fill)}#learn span{color:var(--soft);display:block}#learn a{flex:none;padding:10px 18px;border:1px solid var(--line);border-radius:4px;background:var(--field);color:var(--ink);font-weight:500;text-decoration:none}#learn a:hover{border-color:var(--ink)}
+@media(max-width:700px){#tutsteps li:not(.now){font-size:0;gap:0}#tutsteps{gap:8px 10px}}
 /* Requirements agent */
 #agsteps{list-style:none;margin:0;padding:0;display:grid;gap:8px}#agsteps li{display:flex;gap:12px;align-items:center;color:var(--soft)}#agsteps span{flex:none;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:13px}#agsteps .now{color:var(--ink);font-weight:600}#agsteps .now span{background:var(--blue);color:var(--on);border-color:var(--blue)}#agsteps .ok span{border-color:var(--blue);color:var(--blue)}
 .wide .two{grid-template-columns:minmax(0,1fr)}.feat{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:4px;padding:16px;display:grid;gap:18px}.feat.off{border-left-color:var(--line)}.feat.off .rq{opacity:.45}.fr{display:flex;gap:12px;align-items:start}.fr>:last-child{flex:1}.fr>input[type=checkbox]{margin-top:4px}.rq{padding-left:34px}.rq .stackv{gap:10px}
 .save{border-top:2px solid var(--ink);padding-top:18px;display:grid;gap:12px}@media(max-width:700px){.rq{padding-left:0}.feat{padding:12px}}
 </style></head><body>
 <header><div class="hd"><h1>Business analysis workbench</h1><button id="howto" hidden>Show me how</button></div>
-<nav aria-label="Steps"><a href="#home">Home</a><a href="#analyze">Analyze a request</a><a href="#projects">Top projects</a><a href="#meetings">Meetings</a><a href="#actions">Action items <span id="count"></span></a><a href="#process">Process analysis</a></nav></header>
+<nav aria-label="Steps"><a href="#home">Home</a><a href="#analyze">Analyze a request</a><a href="#projects">Top projects</a><a href="#meetings">Meetings</a><a href="#actions">Action items <span id="count"></span></a><a href="#process">Process analysis</a><a href="#tutorial">Tutorial</a></nav></header>
 <main>
 <p id="status" class="note" role="status">Loading your projects…</p>
 
 <section id="v-home" hidden><h2>Where do you want to start?</h2>
 <p class="soft">Follow the steps in order, or go straight to the one you need.</p>
+<div id="learn"><div><b>New here? Learn by doing</b><span>Write a practice request and turn it into requirements, step by step.</span></div><a href="#tutorial" data-go>Start the tutorial</a></div>
 <ol id="path"><li><a href="#analyze" data-go><i>1</i><span><b>Analyze a request</b><span>Turn what someone asked for into clear requirements.</span></span><em id="h-analyze"></em></a></li>
 <li><a href="#projects" data-go><i>2</i><span><b>Top projects</b><span>Decide what to do first.</span></span><em id="h-projects"></em></a></li>
 <li><a href="#meetings" data-go><i>3</i><span><b>Meetings</b><span>Run the team meeting with an agenda and timer.</span></span><em id="h-meetings"></em></a></li>
@@ -143,7 +151,12 @@ h2[tabindex]:focus{outline:none}#mapbox summary{font:500 20px/1.1 Spectral,Georg
 <h3>Use any time</h3>
 <ul id="anytime"><li><a href="#process" data-go><span><b>Process analysis</b><span>Find where work sits waiting and what would speed it up.</span></span><em id="h-process"></em></a></li>
 <li><a href="#structure" data-go><span><b>Structure</b><span>See how each project connects to its features, requirements, tests and bugs.</span></span><em id="h-structure"></em></a></li></ul>
-<p class="small soft">New here? Open any step and select “Show me how” at the top for a short guide.<span id="homesample" hidden> The numbers include made-up samples, which you can remove at the bottom of Top projects.</span></p></section>
+<p class="small soft">For a short guide to any step, open it and select “Show me how” at the top.<span id="homesample" hidden> The numbers include made-up samples, which you can remove at the bottom of Top projects.</span></p></section>
+<section id="v-tutorial" hidden><h2>Tutorial: from a request to requirements</h2>
+<p class="soft">Practice with the example, or use a request of your own. It takes about five minutes, and nothing is saved to your projects until the end.</p>
+<ol id="tutsteps" aria-label="Tutorial steps"></ol>
+<div class="two" id="tutcols"><form id="tutform" class="stackv" autocomplete="off" novalidate></form>
+<div id="tutside"><h3>What you have so far</h3><div id="tuttree"></div></div></div></section>
 <section id="v-projects" hidden>
 <div class="row top"><div><h2 id="headline">Top projects</h2><p class="soft">Highest score goes first. Select a project, then drag its scores to see what changes.</p></div><button id="add">Add a project</button></div>
 <div class="live"><div><ol id="rank"></ol></div>
@@ -156,7 +169,7 @@ h2[tabindex]:focus{outline:none}#mapbox summary{font:500 20px/1.1 Spectral,Georg
 
 <nav id="subnav" class="sub" aria-label="Analyze a request" hidden><a href="#analyze">New request</a><a href="#structure">Structure</a><a href="#tests">Test cases</a></nav>
 <section id="v-analyze" hidden><div class="two"><div class="stackv">
-<div><h2>Requirements agent</h2><p class="soft">Paste an email, a stakeholder’s ask or your rough idea. The agent asks what it needs to know, drafts the epic, features and requirements, then checks its own work. You decide what gets saved.</p></div>
+<div><h2>Requirements agent</h2><p class="soft">Paste an email, a stakeholder’s ask or your rough idea. The agent asks what it needs to know, drafts the epic, features and requirements, then checks its own work. You decide what gets saved. <a href="#tutorial" data-go>Or learn to write them yourself</a>.</p></div>
 <label>What is being asked for?<textarea id="req" rows="9" placeholder="Example: Support says customers keep calling to ask where their order is. They want customers to be able to look it up themselves before the holiday rush."></textarea></label>
 <div class="row"><button class="go ai" id="draft">Start the agent</button><button id="stopdraft" hidden>Stop</button></div><p id="draftmsg" role="status" class="small soft"></p><ol id="agsteps" aria-label="What the agent does"></ol></div>
 <div id="draftout"><div class="note"><h3>What you’ll get</h3><ul class="plain"><li>An epic hypothesis: who it’s for, what it does and why it matters</li><li>Business outcomes and early signs it’s working</li><li>A smallest version to test first (the MVP)</li><li>Features, each with its requirements and acceptance criteria</li><li>Suggested scores and questions for your stakeholder</li></ul><p class="soft small">The agent works through any AI assistant you use: copy each request into it, then paste the answer back. A run takes one or two.</p></div></div>
@@ -446,7 +459,7 @@ $('copypr').onclick=()=>copy(prText().text);
 $('toproject').onclick=()=>{const {a,b,ch}=prText();edit({name:'Improve '+proc().name,state:'Analyzing',outcomes:ch.length&&a.total?`Cut total time from ${hrs(a.total)} to ${hrs(b.total)}`:'',indicators:'Total time from start to finish\nShare of work right first time',stories:ch.map(x=>(x.act==='remove'?'Remove: ':'Change: ')+x.name+(x.fix?'. '+x.fix:'')).join('\n')})};
 
 // Views, drafts, start
-const view=()=>['home','projects','analyze','process','meetings','actions','structure','tests'].find(x=>'#'+x===location.hash)||'home';
+const view=()=>['home','tutorial','projects','analyze','process','meetings','actions','structure','tests'].find(x=>'#'+x===location.hash)||'home';
 function route(){const v=view();drawNext(v);for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+v;for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');const sub=['analyze','structure','tests'].includes(v);$('subnav').hidden=!sub;if(sub)document.querySelector('header nav a[href="#analyze"]').setAttribute('aria-current',v==='analyze'?'page':'true')}
 addEventListener('hashchange',route);
 const vals=()=>Object.fromEntries(DRAFTS.map(i=>[i,$(i).value]));function stash(){try{localStorage.setItem('baw-drafts',JSON.stringify({...vals(),type}))}catch{}}
@@ -834,6 +847,50 @@ function drawNext(v){const n=NEXT[v];$('nextstep').hidden=!n;$('howto').hidden=!
 $('howto').onclick=()=>startGuide(view());
 // These links can sit far down a long page, so the next one opens from its top
 document.addEventListener('click',e=>{if(!e.target.closest('a[data-go]')||e.ctrlKey||e.metaKey||e.shiftKey)return;addEventListener('hashchange',()=>{scrollTo(0,0);const h=$('v-'+view()).querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})},{once:true})});
+// Tutorial: the person writes a request, then turns it into a project, a feature and requirements by hand
+{const KEY='baw-tutorial',NAMES=['Write the request','Name the project','Add a feature','Add requirements','Review and save'];
+const EX=[{req:'People keep walking around the office looking for a free meeting room. Can we get a way to see which rooms are free and book one?'},{name:'Meeting room booking'},{feat:'Find and book a room'}],
+EXR=[{who:'employee',want:'see which rooms are free right now',so:'I don’t waste time looking',given:'I am in the office',when:'I open the room list',then:'I see every room that is free'},{who:'employee',want:'book a free room',so:'nobody else takes it',given:'a room is free',when:'I book it',then:'it shows as taken for that time'}];
+const fresh=()=>({i:0,req:'',name:'',feat:'',reqs:[],now:{},saved:''});let t=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&NAMES[s.i]&&Array.isArray(s.reqs)&&s.now&&s.reqs.every(r=>r&&typeof r.text==='string'&&Array.isArray(r.crit)))t={...fresh(),...s}}catch{}
+const keepT=()=>{try{localStorage.setItem(KEY,JSON.stringify(t))}catch{}},str=v=>one(String(v||'')),cut=(v,re)=>str(v).replace(re,'').replace(/[.,;]+$/,'').trim();
+const build=n=>{const who=cut(n.who,/^as an?\s+/i),want=cut(n.want,/^I (?:want|need)(?: to)?\s+/i),so=cut(n.so,/^so (?:that\s+)?/i),g=cut(n.given,/^given\s+/i),w=cut(n.when,/^when\s+/i),th=cut(n.then,/^then\s+/i);return{who,want,so,g,w,th,text:`As ${/^[aeiou]/i.test(who)?'an':'a'} ${who||'…'}, I want to ${want||'…'}${so?`, so that ${so}`:''}`,crit:g||w||th?`Given ${g||'…'}, when ${w||'…'}, then ${th||'…'}`:''}};
+const field=(k,label,ph,tag='input')=>`<label>${label}<${tag} id="tut-${k}" data-t="${k}" placeholder="${esc(ph)}"${tag==='textarea'?` rows="5">${esc(t[k]||'')}</textarea>`:` value="${esc(t.now[k]??t[k]??'')}">`}</label>`;
+const bar=(next,ex=true)=>`<p id="tuterr" class="err small" role="alert" style="margin:0"></p><div class="row"><button class="go">${next}</button>${t.i?'<button type="button" data-do="back">Back</button>':''}${ex?'<button type="button" class="link" data-do="example">Fill in the example</button>':''}</div>`;
+const head=(why)=>`<div><h3 tabindex="-1" id="tuth">${t.i+1}. ${NAMES[t.i]}</h3><p>${why}</p></div>`;
+const PAGE=[()=>head('Start with what someone asked for, in their own words. Say who has the problem and what they need. It doesn’t have to be tidy.')+field('req','The request',EX[0].req,'textarea')+bar('Next: name the project'),
+()=>head('Give the whole piece of work a short name that people will recognize. This is the <b>epic</b>, the top box in the structure.')+field('name','Project name',EX[1].name)+bar('Next: add a feature'),
+()=>head('A <b>feature</b> is one thing the finished work lets people do. A project can have several, but start with the most important one.')+field('feat','Feature name',EX[2].feat)+bar('Next: add requirements'),
+()=>head('A <b>requirement</b> says who needs something, what they need and why. Then say how you’ll know it works, which becomes your test later.')
+ +(t.reqs.length?`<p class="note" style="margin:0"><b>${howMany(t.reqs.length,'requirement','requirements')} added.</b> Add another below, or go on to the review.</p>`:'')
+ +`<fieldset class="stackv"><legend>The requirement</legend>${field('who','As a…',EXR[0].who)}${field('want','I want to…',EXR[0].want)}${field('so','So that…',EXR[0].so)}</fieldset><fieldset class="stackv"><legend>How you’ll know it works</legend>${field('given','Given…',EXR[0].given)}${field('when','When…',EXR[0].when)}${field('then','Then…',EXR[0].then)}</fieldset>
+<div class="note"><b>It will read</b><p id="tutread" aria-live="off"></p></div>`+bar('Add this requirement',EXR.some(unused))+(t.reqs.length?'<div class="row"><button type="button" class="go" data-do="review">Next: review and save</button></div>':''),
+()=>head('Read it once more before you save. Ask yourself:')+'<ul class="plain" style="margin:0"><li>Does each requirement ask for only one thing?</li><li>Would the person who asked agree with it?</li><li>Could someone test it with a clear yes or no?</li></ul><p style="margin:0">Saving adds this to your projects. If you were only practicing, start over instead.</p>'
+ +'<p id="tuterr" class="err small" role="alert" style="margin:0"></p><div class="row"><button class="go">Save as a project</button><button type="button" data-do="back">Back</button><button type="button" data-do="over">Start over</button></div>'];
+const DONE=()=>`<div><h3 tabindex="-1" id="tuth">You’ve written your first requirements</h3><p>${esc(t.name)} is now one of your projects.</p></div><h3>What to do next</h3><ul class="plain" style="margin:0"><li><a href="#structure" data-go data-do="see">See its structure</a> and add test cases to it</li><li><a href="#projects" data-go data-do="rank">Set its scores in Top projects</a>. They all start at 1</li><li><a href="#analyze" data-go>Let the requirements agent draft the next one</a> from a request you paste in</li></ul><div class="row"><button type="button" data-do="over">Do the tutorial again</button></div>`;
+const unused=x=>!t.reqs.some(r=>norm(r.text)===norm(build(x).text));
+const box=(kind,label,v,x='')=>`<li><div class="tutbox ${kind}"><small>${label}</small><span>${esc(v)}</span>${x}</div></li>`;
+function tree(){const l=[];if(str(t.req))l.push(box('ask','Request',str(t.req)));if(str(t.name))l.push(box('epic','Epic',str(t.name)));if(str(t.feat))l.push(box('ftr','Feature',str(t.feat)));
+ t.reqs.forEach((r,i)=>l.push(box('req','Requirement',r.text,(r.crit[0]?`<small>${esc(r.crit[0])}</small>`:'')+(t.saved?'':`<button type="button" class="link" data-rm="${i}" aria-label="Remove requirement ${i+1}">Remove</button>`))));
+ $('tuttree').innerHTML=l.length?`<ol>${l.join('')}</ol>`:'<p class="soft">Your request, project, feature and requirements will build up here as you go.</p>'}
+function read(){const e=$('tutread');if(!e)return;const b=build(t.now);e.textContent=b.text+(b.want?'.':'')+(b.crit?' '+b.crit+'.':'')}
+function show(focus){$('tutform').innerHTML=t.saved?DONE():PAGE[t.i]();
+ $('tutsteps').innerHTML=NAMES.map((n,i)=>{const past=t.saved||i<t.i;return `<li class="${past?'past':i===t.i?'now':''}"${!past&&i===t.i?' aria-current="step"':''}><span>${past?'✓':i+1}</span>${n}</li>`}).join('');tree();read();keepT();if(focus){$('v-tutorial').scrollIntoView({block:'start'});$('tuth').focus({preventScroll:true})}}
+const oops=(m,id)=>{$('tuterr').textContent=m;if(id)$('tut-'+id).focus()};
+$('tutform').addEventListener('input',e=>{const k=e.target.dataset.t;if(!k)return;if(t.i===3)t.now[k]=e.target.value;else t[k]=e.target.value;$('tuterr').textContent='';read();if(t.i!==3)tree();keepT()});
+$('tutform').onsubmit=async e=>{e.preventDefault();if(t.saved)return;
+ if(t.i<3){const k=['req','name','feat'][t.i];if(!str(t[k]))return oops(['Write the request first, or fill in the example.','Give the project a name first.','Name one feature first.'][t.i],k);t.i++;return show(true)}
+ if(t.i===3){const b=build(t.now);if(!b.who)return oops('Say who needs this.','who');if(!b.want)return oops('Say what they want to do.','want');if(b.crit){const gap=[['given',b.g],['when',b.w],['then',b.th]].find(x=>!x[1]);if(gap)return oops('Fill in all three parts of how you’ll know it works, or clear them.',gap[0])}
+  if(t.reqs.some(r=>norm(r.text)===norm(b.text)))return oops('You already added that requirement.','want');t.reqs.push({text:b.text,crit:b.crit?[b.crit]:[]});t.now={};show(true);toast('Requirement added');return}
+ const go=e.submitter;if(go)go.disabled=true;const p={id:uid(),at:new Date().toISOString(),name:str(t.name),state:'Analyzing',owner:'',bv:1,tc:1,rr:1,size:1,statement:String(t.req).trim(),outcomes:'',indicators:'',mvp:'',stories:writeS([{name:str(t.feat).replace(/^feature\s*:\s*/i,''),reqs:t.reqs}])};
+ if(!await put('projects',p)){if(go)go.disabled=false;return}t.saved=p.id;show(true);toast('Project saved',async()=>{if(await drop('projects',p.id)){t.saved='';show(true)}})};
+$('tutform').onclick=e=>{const a=e.target.closest('[data-do]')?.dataset.do;if(!a)return;
+ if(a==='back'){t.i--;show(true)}else if(a==='review'){if(['who','want','so','given','when','then'].some(k=>str(t.now[k])))return oops('You have a requirement that isn’t added yet. Add it, or clear the boxes.');t.i=4;show(true)}
+ else if(a==='example'){if(t.i===3)t.now={...EXR.find(unused)};else Object.assign(t,EX[t.i]);show();$('tutform').querySelector('.go').focus({preventScroll:true})}
+ else if(a==='over'){const old=t;t=fresh();show(true);if(!old.saved)toast('Tutorial cleared',()=>{t=old;show(true)})}
+ else if(a==='see'){scur=t.saved;spick=null;szoom=null;drawStructure()}else if(a==='rank')choose(t.saved)};
+$('tuttree').onclick=e=>{const i=e.target.dataset.rm;if(i===undefined)return;const r=t.reqs.splice(+i,1)[0];if(!t.reqs.length&&t.i===4)t.i=3;show();$('tuth').focus({preventScroll:true});toast('Requirement removed',()=>{t.reqs.splice(+i,0,r);show()})};
+addEventListener('hashchange',()=>{if(location.hash!=='#tutorial')return;if(t.saved&&D.projects.length&&!D.projects.some(p=>p.id===t.saved))t.saved='';show()});show()}
 // Requirements agent: reads a request, asks what it needs, drafts, checks its own draft, then waits for a person. Nothing is saved until they choose Save.
 // PASTE is true on the public page, where each request is copied to an AI assistant by hand. There the draft and its check share one request.
 const PASTE=true;

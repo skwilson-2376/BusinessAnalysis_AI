@@ -16,7 +16,7 @@ A single web page for business analysis work. It runs in your browser, with no a
 
 Open [the web page](https://skwilson-2376.github.io/BusinessAnalysis_AI/), or download `index.html` and open it in a browser on a computer.
 
-New here? Choose **Show me how** for a three-step guide.
+New here? Open the **Tutorial** to write a practice request and turn it into requirements. On any other page, **Show me how** gives a short guide.
 
 The names, projects and processes you see at first are made up.
 
