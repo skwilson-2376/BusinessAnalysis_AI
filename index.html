@@ -445,8 +445,10 @@ const live=()=>D.projects.filter(p=>p.state!=='Done'),byScore=l=>[...l].sort((a,
 const tried=()=>live().map(p=>trial&&p.id===sel?{...p,...trial}:p);
 
 function drawProjects(){const tops=new Map([...$('rank').querySelectorAll('[data-p]')].map(b=>[b.dataset.p,b.getBoundingClientRect().top])),focus=document.activeElement?.dataset?.p;
- if(!live().some(p=>p.id===sel)){sel=byScore(live())[Math.min(3,live().length-1)]?.id??null;trial=null}
+ if(!live().some(p=>p.id===sel)){sel=byScore(live())[0]?.id??null;trial=null}
  const keepD=D.projects;D.projects=D.projects.map(p=>trial&&p.id===sel?{...p,...trial}:p);try{drawList()}finally{D.projects=keepD}
+ // The heading names the highlighted epic and where it ranks right now
+ const order=byScore(tried()),at=order.findIndex(p=>p.id===sel);if(at>=0)$('headline').textContent=order[at].name+(at?` is number ${at+1} of ${order.length}`:' comes first');
  for(const b of $('rank').querySelectorAll('[data-p]')){const on=b.dataset.p===sel;b.classList.toggle('on',on);if(live().some(p=>p.id===b.dataset.p))b.setAttribute('aria-pressed',on);if(b.dataset.p===focus)b.focus({preventScroll:true});
   const d=(tops.get(b.dataset.p)??NaN)-b.getBoundingClientRect().top;if(d&&!isNaN(d)&&!calm)b.parentElement.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:260,easing:'ease-out'})}
  drawTry();drawMap()}
@@ -492,7 +494,9 @@ meetings:[['types','Pick the meeting you’re about to run. The agenda and timer
 let guide=null;const mem=(v)=>{try{if(v===undefined)return localStorage.getItem('baw-welcome');localStorage.setItem('baw-welcome',v)}catch{return null}};
 const unspot=()=>document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));
 function step1(){unspot();const {g,i}=guide,l=GUIDES[g],[id,t]=l[i];let e=$(id);if(!e||!e.offsetParent)e=$('v-'+g);e.classList.add('spot');e.scrollIntoView({behavior:calm?'auto':'smooth',block:innerWidth<=700?'start':'center'});$('gn').textContent=`Step ${i+1} of ${l.length}`;$('gt').textContent=t;$('gback').hidden=!i;$('gnext').textContent=i===l.length-1?'Done':'Next'}
-function startGuide(g){welcome(false);location.hash=g;route();guide={g,i:0};$('guide').hidden=false;document.body.classList.add('guiding');step1();$('gnext').focus({preventScroll:true})}
+function startGuide(g){welcome(false);
+ // This guide shows a project moving up the list, so it starts with one that has room to move
+ if(g==='projects'&&live().length)choose(byScore(live())[Math.min(3,live().length-1)].id);location.hash=g;route();guide={g,i:0};$('guide').hidden=false;document.body.classList.add('guiding');step1();$('gnext').focus({preventScroll:true})}
 function endGuide(){if(!guide)return;guide=null;unspot();$('guide').hidden=true;document.body.classList.remove('guiding')}
 function welcome(on){$('welcome').hidden=!on;if(!on)mem('off')}
 $('gnext').onclick=()=>{if(guide.i===GUIDES[guide.g].length-1)return endGuide();guide.i++;step1()};$('gback').onclick=()=>{guide.i--;step1();if(!guide.i)$('gnext').focus({preventScroll:true})};$('gend').onclick=endGuide;
