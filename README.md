@@ -5,7 +5,7 @@ A single web page for business analysis work. It runs in your browser, with no a
 ## What it does
 
 - **Top projects:** rank projects by cost of delay divided by job size (WSJF). Drag the sliders to see the ranking change as you go.
-- **Analyze a request:** turn a rough request into an epic, user stories and starting scores.
+- **Analyze a request:** a requirements agent asks questions, then drafts an epic, features and requirements for you to review. It works by copy and paste with any AI assistant you use.
   - **Structure:** see each epic, its features, requirements, test cases and bugs as a connected diagram. Download it as an SVG file or a picture.
   - **Test cases:** create test cases for each requirement or bug (or have the page write 10 or more for you), log bugs and record results.
 - **Process analysis:** map a process, find the waiting and handoffs, and compare an improved version.
