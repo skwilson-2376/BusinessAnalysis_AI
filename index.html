@@ -64,8 +64,6 @@ footer{padding-block:20px 40px;border-top:1px solid var(--line)}a{color:var(--bl
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}.diff{color:var(--bad);font-weight:600}.scroll{overflow-x:auto}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:1fr 1fr}#rank button{grid-template-columns:28px minmax(0,1fr) 50px}#rank .bar{grid-column:2/4;grid-row:2;height:10px}}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-#welcome{margin-bottom:28px;padding:20px 22px}#welcome p{margin:6px 0 14px}
-.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.goals button{text-align:left;padding:14px;display:block}.goals b{display:block;font-weight:600}.goals span{font-weight:400;font-size:14px;color:var(--soft)}
 .live{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,350px);gap:24px 40px;align-items:start;margin-top:22px}.live #rank{margin-top:0}
 #rank button.on{background:var(--fill);box-shadow:-10px 0 0 var(--fill),10px 0 0 var(--fill)}
 #try{background:var(--fill);border-radius:4px;padding:18px 20px;position:sticky;top:12px}#try label{margin-top:12px}
@@ -80,9 +78,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;p
 
 #guide{position:fixed;right:20px;bottom:20px;width:min(400px,calc(100vw - 32px));background:var(--ink);color:var(--bg);padding:18px 20px;border-radius:6px;z-index:8;box-shadow:0 6px 30px #0005}#guide p{margin:4px 0 14px}#guide button{background:none;color:inherit;border-color:currentColor}#guide button.go{background:var(--bg);color:var(--ink)}#guide button:focus-visible{outline-color:var(--bg);outline-offset:3px}
 .spot{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
-@media(max-width:860px){.live{grid-template-columns:minmax(0,1fr)}#try{order:-1;position:static}.goals{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.live{grid-template-columns:minmax(0,1fr)}#try{order:-1;position:static}}
 @media(max-width:700px){#guide{right:16px;bottom:16px}body.guiding{padding-bottom:240px}}
-@media(max-width:420px){.goals{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.map button{transition:none}}
 #agenda{padding-left:24px}#agenda>li{margin:0;padding:10px 0 6px 6px;border-bottom:1px solid var(--line)}.ag{display:flex;gap:14px;justify-content:space-between;align-items:center}.ag button{flex:none;min-width:84px}#agenda details{border:0}#agenda summary{font-size:14px;color:var(--soft);font-weight:400}#agenda details p{margin-top:0}
 #agenda li.now{box-shadow:inset 0 0 0 99px var(--fill);border-radius:4px}#agenda li.now .ag span{font-weight:600}
@@ -98,7 +95,6 @@ input,select,textarea,button{background:var(--field)}.go{background:var(--blue)}
 .pick input:checked+span{background:var(--deep);color:var(--ondeep);border-color:var(--deep)}.pick span{background:var(--field)}
 .map button{background:var(--soft)}.map button.on{background:var(--data)}.flow button{background:var(--mute);color:light-dark(#1d2016,#f4f5ea)}.flow button.slow,.flow button:hover,.flow button:focus-visible{background:var(--data);color:var(--on)}
 #guide,#coachbox,#toast{background:var(--deep);color:var(--ondeep)}#guide button.go,#coachbox button.go{background:var(--ondeep);color:light-dark(#4b5220,#383d1b)}#guide button:focus-visible,#coachbox button:focus-visible{outline-color:var(--ondeep)}#coachbox button:not(.go),#guide button:not(.go),#toast button{background:none}
-#welcome{background:var(--track)}.goals button{border-color:transparent}.goals button:hover{border-color:var(--blue)}.goals button:nth-child(1){background:var(--p1)}.goals button:nth-child(2){background:var(--p2)}.goals button:nth-child(3){background:var(--p3)}.goals button:nth-child(5){background:var(--p1)}.goals button:nth-child(6){background:var(--p2)}.goals button:nth-child(7){background:var(--p3)}.goals button:nth-child(4){background:var(--p4)}
 #try{background:var(--p1)}#brief,#v-meetings .note{background:var(--p3)}#brief{background:none}#ideas .note,#draftout .note{background:var(--p4)}
 #rank button,#steps button.s{background:none}#rank button.on{background:var(--p1);box-shadow:-10px 0 0 var(--p1),10px 0 0 var(--p1)}#rank button:hover:not(.on),#steps button.s:hover{background:var(--fill)}dialog{background:var(--bg)}
 #tshowl{display:flex;align-items:center;gap:8px}#tshowl select{margin:0;width:auto}#titems h3{margin:30px 0 0;padding-bottom:8px;border-bottom:2px solid var(--ink)}
@@ -118,23 +114,41 @@ main>nav.sub{border:0;gap:8px;margin:0 0 24px}main>nav.sub[hidden]{display:none}
 .chip{padding:3px 9px;border:1px solid var(--data);border-radius:3px;background:var(--p1);white-space:nowrap}.chip.req{background:var(--p3);border-color:light-dark(#7a68b8,#a99be6);border-radius:6px}.chip.test{background:var(--p2);border-color:light-dark(#7f8b2a,#c3cf6b)}.chip.bug{background:var(--p4);border-color:light-dark(#c2703a,#eba677)}
 @media(max-width:700px){.chain{padding-left:44px}}
 .chain u:first-child{margin-left:0}
+#v-home{max-width:860px}#v-home h3{margin-top:34px}#path,#anytime{list-style:none;padding:0;margin:20px 0 0}#anytime{margin:10px 0 28px}
+#path a,#anytime a{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,230px);gap:4px 18px;align-items:center;padding:14px 16px;border-radius:6px;color:var(--ink);text-decoration:none}#anytime a{grid-template-columns:minmax(0,1fr) minmax(0,230px);border-top:1px solid var(--line);border-radius:0}
+#path a:hover,#anytime a:hover{background:var(--fill)}#path a:hover b,#anytime a:hover b{text-decoration:underline;text-underline-offset:3px}
+#path li{position:relative}#path li+li::before{content:"";position:absolute;left:37px;top:-16px;height:32px;border-left:2px solid var(--line)}
+#path i{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:500 22px/1 Spectral,Georgia,serif;background:var(--deep);color:var(--ondeep)}
+#path b,#anytime b{display:block;font-weight:600;font-size:18px}#path span span,#anytime span span{color:var(--soft)}#path em,#anytime em{font-style:normal;font-size:14px;text-align:right;color:var(--soft);overflow-wrap:anywhere}
+#nextstep{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}#nextgo{margin-left:auto;padding:11px 18px;border-radius:4px;background:var(--blue);color:var(--on);font-weight:500;text-decoration:none}
+h2[tabindex]:focus{outline:none}#mapbox summary{font:500 20px/1.1 Spectral,Georgia,serif;padding-block:14px}
+@media(max-width:700px){#path a{grid-template-columns:44px minmax(0,1fr);padding-inline:0}#anytime a{grid-template-columns:minmax(0,1fr);padding-inline:0}#path em{grid-column:2;text-align:left}#anytime em{text-align:left}#path li+li::before{left:21px}}
 /* Requirements agent */
 #agsteps{list-style:none;margin:0;padding:0;display:grid;gap:8px}#agsteps li{display:flex;gap:12px;align-items:center;color:var(--soft)}#agsteps span{flex:none;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:13px}#agsteps .now{color:var(--ink);font-weight:600}#agsteps .now span{background:var(--blue);color:var(--on);border-color:var(--blue)}#agsteps .ok span{border-color:var(--blue);color:var(--blue)}
 .wide .two{grid-template-columns:minmax(0,1fr)}.feat{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:4px;padding:16px;display:grid;gap:18px}.feat.off{border-left-color:var(--line)}.feat.off .rq{opacity:.45}.fr{display:flex;gap:12px;align-items:start}.fr>:last-child{flex:1}.fr>input[type=checkbox]{margin-top:4px}.rq{padding-left:34px}.rq .stackv{gap:10px}
 .save{border-top:2px solid var(--ink);padding-top:18px;display:grid;gap:12px}@media(max-width:700px){.rq{padding-left:0}.feat{padding:12px}}
 </style></head><body>
-<header><div class="hd"><h1>Business analysis workbench</h1><button id="showwelcome">Show me how</button></div>
-<nav aria-label="Steps"><a href="#projects">Top projects</a><a href="#analyze">Analyze a request</a><a href="#process">Process analysis</a><a href="#meetings">Meetings</a><a href="#actions">Action items <span id="count"></span></a></nav></header>
+<header><div class="hd"><h1>Business analysis workbench</h1><button id="howto" hidden>Show me how</button></div>
+<nav aria-label="Steps"><a href="#home">Home</a><a href="#analyze">Analyze a request</a><a href="#projects">Top projects</a><a href="#meetings">Meetings</a><a href="#actions">Action items <span id="count"></span></a><a href="#process">Process analysis</a></nav></header>
 <main>
-<div id="welcome" class="note" hidden><div class="row top"><h2>What do you want to do?</h2><button id="nowelcome" class="link">Skip and look around</button></div><p>Pick one for a quick three-step guide, using made-up examples.</p>
-<div class="goals"><button data-goal="analyze"><b>Write requirements</b><span>Give the agent a request in plain words</span></button><button data-goal="projects"><b>Decide what to do first</b><span>Rank projects by value and effort</span></button><button data-goal="process"><b>Speed up a process</b><span>Find where work sits waiting</span></button><button data-goal="meetings"><b>Run a team meeting</b><span>Agenda, timer and action items</span></button><button data-goal="tests"><b>Test what you built</b><span>Test cases for requirements and bugs</span></button><button data-goal="structure"><b>See how it connects</b><span>Epics, features, requirements and tests</span></button></div></div>
 <p id="status" class="note" role="status">Loading your projects…</p>
 
+<section id="v-home" hidden><h2>Where do you want to start?</h2>
+<p class="soft">Follow the steps in order, or go straight to the one you need.</p>
+<ol id="path"><li><a href="#analyze" data-go><i>1</i><span><b>Analyze a request</b><span>Turn what someone asked for into clear requirements.</span></span><em id="h-analyze"></em></a></li>
+<li><a href="#projects" data-go><i>2</i><span><b>Top projects</b><span>Decide what to do first.</span></span><em id="h-projects"></em></a></li>
+<li><a href="#meetings" data-go><i>3</i><span><b>Meetings</b><span>Run the team meeting with an agenda and timer.</span></span><em id="h-meetings"></em></a></li>
+<li><a href="#actions" data-go><i>4</i><span><b>Action items</b><span>Follow up on who does what, and what is stuck.</span></span><em id="h-actions"></em></a></li>
+<li><a href="#tests" data-go><i>5</i><span><b>Test cases</b><span>Check that the work does what was asked, and log bugs.</span></span><em id="h-tests"></em></a></li></ol>
+<h3>Use any time</h3>
+<ul id="anytime"><li><a href="#process" data-go><span><b>Process analysis</b><span>Find where work sits waiting and what would speed it up.</span></span><em id="h-process"></em></a></li>
+<li><a href="#structure" data-go><span><b>Structure</b><span>See how each project connects to its features, requirements, tests and bugs.</span></span><em id="h-structure"></em></a></li></ul>
+<p class="small soft">New here? Open any step and select “Show me how” at the top for a short guide.<span id="homesample" hidden> The numbers include made-up samples, which you can remove at the bottom of Top projects.</span></p></section>
 <section id="v-projects" hidden>
 <div class="row top"><div><h2 id="headline">Top projects</h2><p class="soft">Highest score goes first. Select a project, then drag its scores to see what changes.</p></div><button id="add">Add a project</button></div>
 <div class="live"><div><ol id="rank"></ol></div>
 <div id="try"><h3>Try different scores</h3><label>Project<select id="trypick"></select></label><div id="trysliders"><label for="r-bv" class="sl"><span>Business value</span><output id="o-bv" for="r-bv"></output></label><input type="range" id="r-bv" data-k="bv" min="0" max="6" step="1"><label for="r-tc" class="sl"><span>Time criticality</span><output id="o-tc" for="r-tc"></output></label><input type="range" id="r-tc" data-k="tc" min="0" max="6" step="1"><label for="r-rr" class="sl"><span>Risk or opportunity</span><output id="o-rr" for="r-rr"></output></label><input type="range" id="r-rr" data-k="rr" min="0" max="6" step="1"><label for="r-size" class="sl"><span>Job size</span><output id="o-size" for="r-size"></output></label><input type="range" id="r-size" data-k="size" min="0" max="6" step="1"></div><p id="trynow" aria-live="polite"></p><p id="trywas" class="small soft"></p><div class="row"><button class="go" id="trysave">Save scores</button><button id="tryreset">Reset</button><button id="tryedit" class="link">Edit details</button></div></div></div>
-<div id="mapbox" style="margin-top:32px"><h3>Value against effort</h3><p class="soft small">Cost of delay goes up the side and job size goes along the bottom. Top left is the best place to start.</p><div id="map" class="map"></div><p id="mapinfo" class="small"></p></div>
+<details id="mapbox" style="margin-top:32px"><summary>See the projects on a value and effort chart</summary><p class="soft small">Cost of delay goes up the side and job size goes along the bottom. Top left is the best place to start.</p><div id="map" class="map"></div><p id="mapinfo" class="small"></p></details>
 <div id="scalehint"></div>
 <p id="samplenote" class="soft small" hidden>Projects marked “sample” are made up. <button class="link" id="clearsample">Remove all sample items</button></p>
 <details><summary>How the score works</summary><p>The score is WSJF, or weighted shortest job first: cost of delay divided by job size. Cost of delay adds up business value, time criticality, and risk reduction or opportunity.</p><p>Score one column at a time, giving the smallest item a 1 and rating the rest against it. Scores only mean something next to each other. If a small job will take long because of scarce people or dependencies, score its size by how long it will take.</p></details>
@@ -191,6 +205,7 @@ main>nav.sub{border:0;gap:8px;margin:0 0 24px}main>nav.sub[hidden]{display:none}
 <div class="figs" id="tfigs"></div>
 <div class="row" id="tbar"><button id="fillall">Create missing test cases</button><button id="copytests">Copy test list</button><label id="tshowl">Show<select id="tshow"><option value="">Everything</option><option value="req">Requirements</option><option value="bug">Bugs</option><option value="miss">Missing a test</option><option value="fail">Failed or blocked</option></select></label></div>
 <div id="titems"></div></section>
+<div id="nextstep" hidden><span id="stepno" class="small soft"></span><a id="nextgo" href="#home" data-go></a></div>
 </main>
 <footer class="small soft"><p><b>Your work is saved in this browser on this computer only.</b> Nothing is sent anywhere. Clearing your browser’s data erases it, so save a backup file often.</p><div class="row"><button id="backup">Save a backup</button><button id="restore">Restore a backup</button><input id="rfile" type="file" accept=".json,application/json" hidden></div></footer>
 
@@ -322,7 +337,7 @@ function drawActs(){const it=a=>`<li><input type="checkbox" id="c-${esc(a.id)}" 
  $('blockers').innerHTML=open('blocker').map(it).join('')||no('Nothing is blocked.');$('acts').innerHTML=open('action').map(it).join('')||no('No open actions.');
  $('fin').innerHTML=D.actions.filter(a=>a.done).map(it).join('')||no('Nothing finished yet.');const n=D.actions.filter(a=>!a.done).length;$('count').textContent=n?`(${n})`:''}
 function keep(f){const o=[...$('past').querySelectorAll('details[open]')].map(d=>d.dataset.m),id=document.activeElement?.id;f();o.forEach(i=>{const d=$('past').querySelector(`[data-m="${CSS.escape(i)}"]`);if(d)d.open=true});if(id&&document.activeElement?.id!==id)$(id)?.focus()}
-function draw(){keep(()=>{drawProjects();drawMeeting();drawPast();drawActs();drawProcess();drawTests();drawStructure()})}
+function draw(){keep(()=>{drawProjects();drawMeeting();drawPast();drawActs();drawProcess();drawTests();drawStructure();drawHome()})}
 
 // Project editor
 for(const k in COLS)$('p-'+k).innerHTML=SCALE.map(n=>`<option>${n}</option>`).join('');$('p-state').innerHTML=STATES.map(s=>`<option>${s}</option>`).join('');
@@ -431,7 +446,8 @@ $('copypr').onclick=()=>copy(prText().text);
 $('toproject').onclick=()=>{const {a,b,ch}=prText();edit({name:'Improve '+proc().name,state:'Analyzing',outcomes:ch.length&&a.total?`Cut total time from ${hrs(a.total)} to ${hrs(b.total)}`:'',indicators:'Total time from start to finish\nShare of work right first time',stories:ch.map(x=>(x.act==='remove'?'Remove: ':'Change: ')+x.name+(x.fix?'. '+x.fix:'')).join('\n')})};
 
 // Views, drafts, start
-function route(){const v=['projects','analyze','process','meetings','actions','structure','tests'].find(x=>'#'+x===location.hash)||'projects';for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+v;for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');const sub=['analyze','structure','tests'].includes(v);$('subnav').hidden=!sub;if(sub)document.querySelector('header nav a[href="#analyze"]').setAttribute('aria-current',v==='analyze'?'page':'true')}
+const view=()=>['home','projects','analyze','process','meetings','actions','structure','tests'].find(x=>'#'+x===location.hash)||'home';
+function route(){const v=view();drawNext(v);for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+v;for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');const sub=['analyze','structure','tests'].includes(v);$('subnav').hidden=!sub;if(sub)document.querySelector('header nav a[href="#analyze"]').setAttribute('aria-current',v==='analyze'?'page':'true')}
 addEventListener('hashchange',route);
 const vals=()=>Object.fromEntries(DRAFTS.map(i=>[i,$(i).value]));function stash(){try{localStorage.setItem('baw-drafts',JSON.stringify({...vals(),type}))}catch{}}
 document.addEventListener('input',e=>{if(DRAFTS.includes(e.target.id))stash()});
@@ -491,25 +507,22 @@ $('flow').onclick=e=>{const b=e.target.closest('[data-f]');if(b)editStep(D.steps
 for(const v of ['pointerover','focusin'])$('flow').addEventListener(v,e=>{const b=e.target.closest('[data-f]');if(b)$('flowinfo').textContent=b.getAttribute('aria-label')});
 
 // Guided start
-const GUIDES={analyze:[['req','Paste the request here, just as it was sent to you. It can be rough.'],['draft','The agent reads it, asks up to four questions, writes a draft and checks its own work.'],['draftout','The draft appears here. Change or untick anything, ask the agent for changes, then save. Nothing is saved before that.']],
+const GUIDES={actions:[['newact','Add anything someone promised to do, with a name and a date. Choose “Blocker” when something is stuck.'],['acts','Open items are listed by due date. Tick one when it is finished.']],
+analyze:[['req','Paste the request here, just as it was sent to you. It can be rough.'],['draft','The agent reads it, asks up to four questions, writes a draft and checks its own work.'],['draftout','The draft appears here. Change or untick anything, ask the agent for changes, then save. Nothing is saved before that.']],
 structure:[['sbox','This is one epic from left to right: its features, their requirements, then test cases and bugs. Select a box to highlight everything it connects to.'],['spanel','When a box is selected, this is where you edit it or add what comes next, such as a requirement or a test case.'],['svgdl','Download the diagram to open in Visio, or as a picture for a slide or document.']],
 tests:[['titems','These are the requirements from your projects, then your bugs. Each one shows its test cases, or tells you one is missing.'],['fillall','This writes a test case for everything that doesn’t have one, using your acceptance criteria and bug details. You can undo it.'],['addbug','Found a problem? Log it here, then create a test case to prove the fix works.']],
 projects:[['trysliders','Drag “Job size” to the left. The project moves up the list as its score rises, because small jobs with a high cost of delay go first.'],['map','Each dot is a project, numbered by rank. The best ones to start sit at the top left. Select a dot to try its scores.'],['add','Add your own project here and score it against the others. When you’re ready, remove the sample items under the list.']],
 process:[['flow','This is the whole process from start to finish. Each block is a step, and wider blocks take longer. Select one to see or change it.'],['cutbox','Drag this to see how much faster everything gets if work spends less time waiting.'],['newpr','Open this to map your own process. You can add steps by hand or paste in an AI assistant’s draft.']],
 meetings:[['types','Pick the meeting you’re about to run. The agenda and timer change to match.'],['voicebox','“Coach me through it” starts the timer and a voice explains each segment when you reach it. You can also listen to one segment at a time.'],['notes','Type notes as you go. Save them, or turn them into action items with an AI assistant.']]};
-let guide=null;const mem=(v)=>{try{if(v===undefined)return localStorage.getItem('baw-welcome');localStorage.setItem('baw-welcome',v)}catch{return null}};
+let guide=null;
 const unspot=()=>document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));
-function step1(){unspot();const {g,i}=guide,l=GUIDES[g],[id,t]=l[i];let e=$(id);if(!e||!e.offsetParent)e=$('v-'+g);e.classList.add('spot');e.scrollIntoView({behavior:calm?'auto':'smooth',block:innerWidth<=700?'start':'center'});$('gn').textContent=`Step ${i+1} of ${l.length}`;$('gt').textContent=t;$('gback').hidden=!i;$('gnext').textContent=i===l.length-1?'Done':'Next'}
-function startGuide(g){welcome(false);
+function step1(){unspot();const {g,i}=guide,l=GUIDES[g],[id,t]=l[i];let e=$(id);const shut=e?.closest('details:not([open])');if(shut)shut.open=true;if(!e||!e.offsetParent)e=$('v-'+g);e.classList.add('spot');e.scrollIntoView({behavior:calm?'auto':'smooth',block:innerWidth<=700?'start':'center'});$('gn').textContent=`Step ${i+1} of ${l.length}`;$('gt').textContent=t;$('gback').hidden=!i;$('gnext').textContent=i===l.length-1?'Done':'Next'}
+function startGuide(g){endGuide();
  // This guide shows a project moving up the list, so it starts with one that has room to move
  if(g==='projects'&&live().length)choose(byScore(live())[Math.min(3,live().length-1)].id);location.hash=g;route();guide={g,i:0};$('guide').hidden=false;document.body.classList.add('guiding');step1();$('gnext').focus({preventScroll:true})}
 function endGuide(){if(!guide)return;guide=null;unspot();$('guide').hidden=true;document.body.classList.remove('guiding')}
-function welcome(on){$('welcome').hidden=!on;if(!on)mem('off')}
 $('gnext').onclick=()=>{if(guide.i===GUIDES[guide.g].length-1)return endGuide();guide.i++;step1()};$('gback').onclick=()=>{guide.i--;step1();if(!guide.i)$('gnext').focus({preventScroll:true})};$('gend').onclick=endGuide;
-$('welcome').onclick=e=>{const g=e.target.closest('[data-goal]')?.dataset.goal;if(g)startGuide(g);else if(e.target.closest('#nowelcome'))welcome(false)};
-$('showwelcome').onclick=()=>{endGuide();welcome(true);scrollTo({top:0,behavior:calm?'auto':'smooth'});$('welcome').querySelector('button').focus({preventScroll:true})};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))endGuide()});addEventListener('hashchange',()=>{if(guide&&location.hash!=='#'+guide.g)endGuide()});
-$('welcome').hidden=mem()==='off';
 // Spoken guidance: one [share of the meeting, script] per agenda item, in the same order as T[type].a
 const SAY={
 sync:[[2,"Start on time, even if someone is missing. Put the iteration goals where everyone can see them, and ask: are we still on track to meet these? A quick yes, no or not sure from the group is enough. If the answer is no, that becomes the main thing to talk about today."],
@@ -809,6 +822,18 @@ $('a-many').onchange=autoList;$('a-list').addEventListener('change',autoCount);$
 $('aform').onsubmit=async e=>{e.preventDefault();if(!aitem)return;const at=Date.now(),ids=[],i=aitem,undo=async()=>{for(const id of ids)await drop('tests',id)};
  for(const b of $('a-list').querySelectorAll('input:checked')){const{kind,crit,...t}=alist[+b.dataset.n],o={id:uid(),...t,...link(i,crit),result:'Not run',note:'',ran:'',at:new Date(at+ids.length).toISOString()};if(!await put('tests',o))return;ids.push(o.id)}
  $('adlg').close();toast(`${howMany(ids.length,'test case','test cases')} created`,undo)};
+// Home page: the workflow in order, where each step stands, and a link from each page to the next
+const NEXT={analyze:['projects','Top projects'],structure:['projects','Top projects'],projects:['meetings','Meetings'],meetings:['actions','Action items'],actions:['tests','Test cases'],tests:['home','Home'],process:['projects','Top projects']},STEPNO={analyze:1,projects:2,meetings:3,actions:4,tests:5};
+function drawHome(){const set=(k,t)=>$('h-'+k).textContent=t,reqs=D.projects.flatMap(reqsOf).length,open=D.actions.filter(a=>!a.done),stuck=open.filter(a=>a.kind==='blocker').length,items=allItems(),gaps=items.filter(i=>missing(i).length).length,top=byScore(live())[0],bugs=D.bugs.filter(b=>b.status!=='Closed').length;
+ set('analyze',reqs?howMany(reqs,'requirement','requirements'):'Nothing yet');set('projects',top?`First: ${top.name}`:'No projects yet');
+ set('meetings',D.meetings.length?howMany(D.meetings.length,'meeting','meetings')+' saved':'None saved yet');set('actions',open.length?`${open.length} open${stuck?`, ${stuck} stuck`:''}`:'Nothing open');
+ set('tests',items.length?[gaps?`${gaps} without full tests`:'All tested',bugs?howMany(bugs,'open bug','open bugs'):''].filter(Boolean).join(', '):'Nothing to test yet');
+ set('process',D.processes.length?howMany(D.processes.length,'process','processes'):'None yet');set('structure',D.projects.length?howMany(D.projects.length,'project','projects'):'No projects yet');
+ $('homesample').hidden=!Object.values(D).some(l=>l.some(x=>x.sample))}
+function drawNext(v){const n=NEXT[v];$('nextstep').hidden=!n;$('howto').hidden=!GUIDES[v];if(!n)return;$('stepno').textContent=STEPNO[v]?`Step ${STEPNO[v]} of 5`:'';$('nextgo').href='#'+n[0];$('nextgo').textContent=n[0]==='home'?'Back to Home':'Next: '+n[1]}
+$('howto').onclick=()=>startGuide(view());
+// These links can sit far down a long page, so the next one opens from its top
+document.addEventListener('click',e=>{if(!e.target.closest('a[data-go]')||e.ctrlKey||e.metaKey||e.shiftKey)return;addEventListener('hashchange',()=>{scrollTo(0,0);const h=$('v-'+view()).querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})},{once:true})});
 // Requirements agent: reads a request, asks what it needs, drafts, checks its own draft, then waits for a person. Nothing is saved until they choose Save.
 // PASTE is true on the public page, where each request is copied to an AI assistant by hand. There the draft and its check share one request.
 const PASTE=true;
