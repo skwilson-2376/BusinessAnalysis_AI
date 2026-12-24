@@ -249,6 +249,12 @@ const read=()=>{const t=localStorage.getItem(KEY);if(t===null)return null;const 
 try{all=read()}catch{saves=false}
 const write=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){throw{code:'quota_exceeded'}}all=o};
 if(!all){all=Object.fromEntries(SEED);const due={'actions/s1':2,'actions/s2':7,'actions/s3':14};for(const k in due)all[k].due=iso(due[k]);all['meetings/s1'].date=iso(-1);all['meetings/s1'].at=new Date(Date.now()-864e5).toISOString();if(saves)try{write(all)}catch{saves=false}}
+// Browsers that saved the examples before features, bugs and tests existed get them once. Anything the person changed or removed stays that way.
+else if(saves)try{if(localStorage.getItem('baw-examples')!=='2'){const o={...all},seed=Object.fromEntries(SEED),has=(p,q)=>o['projects/'+p]?.sample&&String(o['projects/'+p].stories||'').includes(q);
+ for(const k of ['projects/s1','projects/s2'])if(o[k]?.sample&&String(o[k].stories||'').trim()===seed[k].stories.split('\n\n')[1])o[k]={...o[k],stories:seed[k].stories};
+ for(const [k,d] of SEED)if(!o[k]&&(k.startsWith('bugs/')&&has(d.project,d.req)||k.startsWith('tests/')&&(d.bug?o['bugs/'+d.bug]?.sample:has(d.project,d.req))))o[k]=d;
+ write(o)}}catch{}
+try{localStorage.setItem('baw-examples','2')}catch{}
 const snap=c=>({docs:Object.entries(all).filter(([k])=>k.startsWith(c+'/')).map(([k,d])=>({id:k.split('/')[1],data:()=>d})),metadata:{fromCache:false}}),fire=()=>subs.forEach(([c,f])=>f(snap(c)));
 // Another tab may have saved since this one last read, so start each save from what is stored.
 const change=f=>{const o={...(saves?read()||{}:all)};f(o);if(saves)write(o);else all=o;fire()};
